@@ -521,7 +521,7 @@
 
       table {
         width: 100%;
-        min-width: 1180px;
+        min-width: 0;
         border-collapse: collapse;
         text-align: left;
       }
@@ -562,10 +562,11 @@
       }
 
       thead th.day-col {
-        min-width: 40px;
+        width: 78px;
+        min-width: 64px;
         border-bottom: 1px solid var(--rule-strong);
         border-right: 1px solid var(--rule-light);
-        padding: 8px 2px;
+        padding: 10px 4px;
         text-align: center;
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
@@ -586,8 +587,20 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 2px;
+        gap: 3px;
         line-height: 1;
+      }
+
+      .day-rel {
+        font-family: var(--font-sans);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: var(--ink-muted);
+      }
+
+      .day-rel.is-today {
+        color: var(--ink-blue);
       }
 
       .g-num {
@@ -3623,23 +3636,70 @@
           }
         }
 
+        function shiftIsoDays(iso, delta) {
+          var parts = iso.split('-');
+          var dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) + delta * 86400000);
+          return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+        }
+
+        function buildDayObjFromIso(iso) {
+          var period = findHijriPeriod(iso);
+          var pDays = buildDays(period.year, period.month);
+          for (var i = 0; i < pDays.length; i++) {
+            if (pDays[i].key === iso) {
+              return { day: pDays[i], hijriYear: period.year };
+            }
+          }
+          var parts = iso.split('-');
+          var dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+          var dow = dt.getUTCDay();
+          return {
+            day: {
+              key: iso,
+              hijriDay: dt.getUTCDate(),
+              hijriMonth: HIJRI_MONTH_NAMES[period.month - 1],
+              dayShort: DAY_SHORT[dow],
+              dayFull: DAY_FULL[dow],
+              gregorianDay: dt.getUTCDate(),
+              gregorianMonthFull: MONTH_FULL[dt.getUTCMonth()],
+              gregorianYear: dt.getUTCFullYear(),
+              isGregorianStart: dt.getUTCDate() === 1,
+              isSpreadFold: false
+            },
+            hijriYear: period.year
+          };
+        }
+
+        function getThreeVisibleDays() {
+          var yesterday = buildDayObjFromIso(shiftIsoDays(todayIso, -1));
+          var today = buildDayObjFromIso(todayIso);
+          var tomorrow = buildDayObjFromIso(shiftIsoDays(todayIso, 1));
+          return [
+            { day: yesterday.day, hijriYear: yesterday.hijriYear, relLabel: 'Kemarin' },
+            { day: today.day, hijriYear: today.hijriYear, relLabel: 'Hari ini' },
+            { day: tomorrow.day, hijriYear: tomorrow.hijriYear, relLabel: 'Esok' }
+          ];
+        }
+
         function render() {
-          var days = buildDays(state.year, state.month);
+          var monthDays = buildDays(state.year, state.month);
+          var visibleItems = getThreeVisibleDays();
+          var visibleDays = [visibleItems[0].day, visibleItems[1].day, visibleItems[2].day];
           var list = getAllActivities();
           var monthName = HIJRI_MONTH_NAMES[state.month - 1];
           pageTitle.textContent = monthName + ' ' + state.year + ' H';
-          rangeEl.textContent = formatRange(days);
-          gridSection.setAttribute('aria-label', 'Tabel kegiatan harian bulan ' + monthName + ' ' + state.year + ' H');
+          rangeEl.textContent = formatRange(monthDays);
+          gridSection.setAttribute('aria-label', 'Tabel kegiatan harian: Kemarin, Hari ini, dan Esok');
 
           updateWorshipBanner();
-          updateDailyProgressCard(days);
-          renderMonthlySummary(days);
+          updateDailyProgressCard(visibleDays);
+          renderMonthlySummary(monthDays);
 
           colElements = {};
           totalCells = {};
           activeHoverKey = null;
 
-          // Build thead
+          // Build thead (3 days: Kemarin, Hari ini, Esok)
           thead.textContent = '';
           var headRow = document.createElement('tr');
           var cornerTh = document.createElement('th');
@@ -3660,24 +3720,26 @@
           cornerTh.appendChild(axisWrap);
           headRow.appendChild(cornerTh);
 
-          var todayTh = null;
-
-          for (var d = 0; d < days.length; d++) {
-            var day = days[d];
+          for (var d = 0; d < visibleItems.length; d++) {
+            var item = visibleItems[d];
+            var day = item.day;
             var isToday = day.key === todayIso;
             colElements[day.key] = [];
 
             var th = document.createElement('th');
             th.setAttribute('scope', 'col');
-            th.className = 'day-col' + (day.isSpreadFold ? ' fold-right' : '') + (isToday ? ' is-today' : '');
+            th.className = 'day-col' + (isToday ? ' is-today' : '');
             if (isToday) {
               th.setAttribute('aria-current', 'date');
-              todayTh = th;
             }
-            th.title = day.dayFull + ', ' + day.gregorianDay + ' ' + day.gregorianMonthFull + ' ' + day.gregorianYear + ' / ' + day.hijriDay + ' ' + day.hijriMonth + ' ' + state.year + ' H' + (isToday ? ' (Hari ini)' : '');
+            th.title = item.relLabel + ' — ' + day.dayFull + ', ' + day.gregorianDay + ' ' + day.gregorianMonthFull + ' ' + day.gregorianYear + ' / ' + day.hijriDay + ' ' + day.hijriMonth + ' ' + item.hijriYear + ' H';
 
             var stack = document.createElement('div');
             stack.className = 'day-stack';
+
+            var relSpan = document.createElement('span');
+            relSpan.className = 'day-rel' + (isToday ? ' is-today' : '');
+            relSpan.textContent = item.relLabel;
 
             var gSpan = document.createElement('span');
             gSpan.className = 'g-num' + (isToday ? ' is-today' : day.isGregorianStart ? ' is-month-start' : '');
@@ -3691,6 +3753,7 @@
             hSpan.className = 'h-num' + (isToday ? ' is-today' : '');
             hSpan.textContent = String(day.hijriDay);
 
+            stack.appendChild(relSpan);
             stack.appendChild(gSpan);
             stack.appendChild(dsSpan);
             stack.appendChild(hSpan);
@@ -3744,14 +3807,14 @@
             rowTh.appendChild(wrap);
             tr.appendChild(rowTh);
 
-            for (var c = 0; c < days.length; c++) {
+            for (var c = 0; c < visibleDays.length; c++) {
               (function (act, dy) {
                 var key = act.id + ':' + dy.key;
                 var status = state.entries[key] || 'empty';
                 var isTodayCell = dy.key === todayIso;
 
                 var td = document.createElement('td');
-                td.className = 'cell-td' + (dy.isSpreadFold ? ' fold-right' : '') + (isTodayCell ? ' is-today' : '');
+                td.className = 'cell-td' + (isTodayCell ? ' is-today' : '');
 
                 var btn = document.createElement('button');
                 btn.type = 'button';
@@ -3780,9 +3843,9 @@
                     if (svg) btn.appendChild(svg);
                     setLabel(selectedStatus);
                     updateTotal(dy.key);
-                    updateDailyProgressCard(days);
+                    updateDailyProgressCard(visibleDays);
                     if (state.activeTab === 'monthly') {
-                      renderMonthlySummary(days);
+                      renderMonthlySummary(monthDays);
                     }
                     var filledAfter = countFilledForDay(dy.key);
                     if (filledBefore === totalActCount - 1 && filledAfter === totalActCount) {
@@ -3798,13 +3861,13 @@
                 td.appendChild(btn);
                 tr.appendChild(td);
                 colElements[dy.key].push(td);
-              })(activity, days[c]);
+              })(activity, visibleDays[c]);
             }
 
             tbody.appendChild(tr);
           }
 
-          // Build tfoot
+          // Build tfoot (3 days)
           tfoot.textContent = '';
           var footRow = document.createElement('tr');
           var footTh = document.createElement('th');
@@ -3813,27 +3876,18 @@
           footTh.textContent = 'Total ✓';
           footRow.appendChild(footTh);
 
-          for (var f = 0; f < days.length; f++) {
-            var fDay = days[f];
+          for (var f = 0; f < visibleDays.length; f++) {
+            var fDay = visibleDays[f];
             var fToday = fDay.key === todayIso;
             var fTd = document.createElement('td');
-            fTd.className = 'total-td' + (fDay.isSpreadFold ? ' fold-right' : '') + (fToday ? ' is-today' : '');
+            fTd.className = 'total-td' + (fToday ? ' is-today' : '');
             footRow.appendChild(fTd);
             totalCells[fDay.key] = fTd;
             colElements[fDay.key].push(fTd);
             updateTotal(fDay.key);
           }
           tfoot.appendChild(footRow);
-
-          // Auto scroll to today on overflow
-          if (state.activeTab === 'daily') {
-            if (!todayTh) {
-              scrollContainer.scrollLeft = 0;
-            } else if (scrollContainer.scrollWidth > scrollContainer.clientWidth) {
-              var stickyW = cornerTh.offsetWidth || 224;
-              scrollContainer.scrollLeft = Math.max(0, todayTh.offsetLeft - stickyW - 12);
-            }
-          }
+          scrollContainer.scrollLeft = 0;
         }
 
         function syncHijriDay(forceRender) {
