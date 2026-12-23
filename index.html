@@ -3889,8 +3889,10 @@
     </script>
     <script>
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/amalyaumi-app/sw.js');
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/amalyaumi-app/sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        if (reg && typeof reg.update === 'function') reg.update();
+      }).catch(function () {});
     });
   }
 </script>
