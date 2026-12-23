@@ -598,7 +598,7 @@
         border-right: 1px solid var(--rule-strong);
       }
 
-      thead th {
+      #grid-section thead th {
         position: sticky;
         top: calc(env(safe-area-inset-top, 0px) + var(--sticky-toolbar-h, 40px));
         z-index: 25;
@@ -923,13 +923,13 @@
       }
 
       .rubric-scroll {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+        overflow-x: visible;
       }
 
       table.rubric-table {
         width: 100%;
-        min-width: 320px;
+        min-width: 0;
+        table-layout: fixed;
         border-collapse: collapse;
         text-align: left;
       }
@@ -939,8 +939,12 @@
       }
 
       table.rubric-table th {
+        position: static;
+        top: auto;
+        z-index: auto;
+        box-shadow: none;
         border-bottom: 1px solid var(--rule-strong);
-        padding: 14px 16px;
+        padding: 12px 14px;
         vertical-align: bottom;
         font-size: 13px;
         font-weight: 700;
@@ -950,11 +954,12 @@
 
       table.rubric-table td {
         border-bottom: 1px solid var(--rule-light);
-        padding: 16px;
+        padding: 14px;
         vertical-align: top;
         font-size: 13.5px;
         line-height: 1.55;
         color: var(--ink-body);
+        overflow-wrap: break-word;
       }
 
       table.rubric-table tbody tr:last-child td {
@@ -966,12 +971,12 @@
       }
 
       .rubric-col-cat {
-        width: 38%;
+        width: 40%;
         font-weight: 700;
       }
 
       .rubric-col-desc {
-        width: 62%;
+        width: 60%;
         color: var(--ink-subtle);
       }
 
