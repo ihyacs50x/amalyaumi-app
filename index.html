@@ -144,6 +144,66 @@
         color: var(--ink-heading);
       }
 
+      .exit-btn {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-shrink: 0;
+        min-height: 44px;
+        padding: 8px 13px;
+        border-radius: 12px;
+        border: 1px solid var(--border-sheet);
+        background-color: var(--paper-sheet);
+        color: var(--ink-subtle);
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+      }
+
+      .exit-btn:hover {
+        background-color: var(--ink-red-soft);
+        border-color: #fecaca;
+        color: var(--ink-red);
+      }
+
+      .exit-btn:focus-visible {
+        outline: 2px solid var(--ink-red);
+        outline-offset: 2px;
+      }
+
+      .exit-btn:active {
+        transform: scale(0.97);
+      }
+
+      .exit-advice-box {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid #bfdbfe;
+        background-color: var(--ink-blue-soft);
+      }
+
+      .exit-advice-text {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 14.5px;
+        font-weight: 500;
+        line-height: 1.65;
+        color: var(--ink-heading);
+      }
+
+      .exit-advice-source {
+        margin: 8px 0 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-blue);
+      }
+
       .header-meta-row {
         display: flex;
         flex-wrap: wrap;
@@ -1637,6 +1697,14 @@
                 <path d="m6 9 6 6 6-6"></path>
               </svg>
             </div>
+            <button id="exit-app-btn" type="button" class="exit-btn" aria-label="Keluar dari aplikasi">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Keluar</span>
+            </button>
           </div>
           <div class="header-meta-row">
             <p id="gregorian-range" class="subtitle"></p>
@@ -1920,6 +1988,46 @@
       </div>
     </div>
 
+    <!-- Modal: Exit Confirmation with Istiqamah Advice -->
+    <div
+      id="exit-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exit-modal-title"
+      aria-describedby="exit-modal-desc"
+      hidden
+    >
+      <div class="modal-card">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-header">
+          <span class="modal-icon is-done" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </span>
+          <div>
+            <p class="modal-kicker is-done">Nasihat Istiqamah</p>
+            <h2 id="exit-modal-title" class="modal-title">Keluar dari aplikasi?</h2>
+          </div>
+        </div>
+        <p id="exit-modal-desc" class="modal-body">Seluruh catatan ibadah Anda tetap tersimpan aman di perangkat ini.</p>
+        <div class="exit-advice-box">
+          <p id="exit-advice-text" class="exit-advice-text"></p>
+          <p id="exit-advice-source" class="exit-advice-source"></p>
+        </div>
+        <div id="exit-confirm-actions" class="modal-footer">
+          <button id="exit-cancel-btn" type="button" class="secondary-btn">Tetap di Sini</button>
+          <button id="exit-confirm-btn" type="button" class="danger-btn">Keluar</button>
+        </div>
+        <div id="exit-done-actions" class="modal-footer" hidden>
+          <button id="exit-return-btn" type="button" class="modal-close-btn">Kembali ke Catatan</button>
+        </div>
+      </div>
+    </div>
+
     <script>
       (function () {
         var STORAGE_KEY = 'catatan-kegiatan-harian-v2';
@@ -1937,6 +2045,13 @@
           { t: 'Amalan yang paling dicintai Allah adalah amalan yang kontinu walaupun sedikit.', s: 'HR. Bukhari no. 6464 & Muslim no. 783' },
           { t: 'Siapa yang membiasakan diri melakukan kebaikan, Allah mudahkan baginya pintu ketaatan dan ketenangan hati.', s: 'Pengingat ibadah harian' },
           { t: 'Barang siapa mengerjakan kebaikan seberat dzarrah pun, niscaya ia akan melihat balasannya.', s: 'QS. Az-Zalzalah: 7' }
+        ];
+        var ISTIQAMAH_ADVICE = [
+          { t: '“Amalan yang paling dicintai Allah adalah amalan yang kontinu (istiqamah) walaupun sedikit.”', s: 'HR. Bukhari no. 6464 & Muslim no. 783' },
+          { t: '“Katakanlah: Aku beriman kepada Allah, kemudian beristiqamahlah (teguh pendirianlah dalam ketaatan).”', s: 'HR. Muslim no. 38' },
+          { t: '“Sesungguhnya orang-orang yang berkata, ‘Tuhan kami adalah Allah,’ kemudian mereka tetap istiqamah, maka malaikat-malaikat akan turun kepada mereka seraya berkata, ‘Janganlah kamu merasa takut dan janganlah kamu bersedih hati.’”', s: 'QS. Fussilat: 30' },
+          { t: '“Maka tetaplah engkau di jalan yang lurus (istiqamah), sebagaimana telah diperintahkan kepadamu.”', s: 'QS. Hud: 112' },
+          { t: 'Tetaplah istiqamah dalam kebaikan walau langkah hari ini terasa kecil. Amal yang dijaga setiap hari akan menumbuhkan ketenangan dan keberkahan dalam hidup.', s: 'Pengingat istiqamah harian' }
         ];
         var CUSTOM_MISSED_MESSAGES = [
           { t: 'Belum sempat hari ini tidak menghapus niat baikmu. Jaga target kecil ini supaya esok kembali terjaga.', s: 'Pengingat & semangat' },
@@ -2822,6 +2937,18 @@
         var deleteCancelBtn = document.getElementById('delete-cancel-btn');
         var deleteConfirmBtn = document.getElementById('delete-confirm-btn');
 
+        var exitAppBtn = document.getElementById('exit-app-btn');
+        var exitModal = document.getElementById('exit-modal');
+        var exitModalTitle = document.getElementById('exit-modal-title');
+        var exitModalDesc = document.getElementById('exit-modal-desc');
+        var exitAdviceText = document.getElementById('exit-advice-text');
+        var exitAdviceSource = document.getElementById('exit-advice-source');
+        var exitConfirmActions = document.getElementById('exit-confirm-actions');
+        var exitDoneActions = document.getElementById('exit-done-actions');
+        var exitCancelBtn = document.getElementById('exit-cancel-btn');
+        var exitConfirmBtn = document.getElementById('exit-confirm-btn');
+        var exitReturnBtn = document.getElementById('exit-return-btn');
+
         var lastTriggerEl = null;
         var pendingSummaryDay = null;
         var currentModalMode = null;
@@ -2829,6 +2956,8 @@
         var pendingDeleteActivity = null;
         var deleteTriggerEl = null;
         var addTriggerEl = null;
+        var exitTriggerEl = null;
+        var lastExitAdviceIdx = -1;
 
         function createSummaryIconSvg() {
           var ns = 'http://www.w3.org/2000/svg';
@@ -3606,9 +3735,74 @@
           render();
         });
 
+        function pickExitAdvice() {
+          if (ISTIQAMAH_ADVICE.length === 0) return { t: '', s: '' };
+          var nextIdx = Math.floor(Math.random() * ISTIQAMAH_ADVICE.length);
+          if (ISTIQAMAH_ADVICE.length > 1 && nextIdx === lastExitAdviceIdx) {
+            nextIdx = (nextIdx + 1) % ISTIQAMAH_ADVICE.length;
+          }
+          lastExitAdviceIdx = nextIdx;
+          return ISTIQAMAH_ADVICE[nextIdx];
+        }
+
+        function openExitModal(triggerEl) {
+          exitTriggerEl = triggerEl || null;
+          var advice = pickExitAdvice();
+          exitModalTitle.textContent = 'Keluar dari aplikasi?';
+          exitModalDesc.textContent = 'Seluruh catatan ibadah Anda tetap tersimpan aman di perangkat ini.';
+          exitAdviceText.textContent = advice.t;
+          exitAdviceSource.textContent = advice.s;
+          exitConfirmActions.hidden = false;
+          exitDoneActions.hidden = true;
+          exitModal.hidden = false;
+          if (typeof exitCancelBtn.focus === 'function') {
+            exitCancelBtn.focus();
+          }
+        }
+
+        function showExitFarewell() {
+          try {
+            if (typeof window.close === 'function') {
+              window.close();
+            }
+          } catch (err) {}
+          exitModalTitle.textContent = 'Jazakallahu khairan';
+          exitModalDesc.textContent = 'Terima kasih telah meluangkan waktu menjaga catatan ibadah. Anda dapat menutup tab atau layar aplikasi ini sekarang.';
+          exitConfirmActions.hidden = true;
+          exitDoneActions.hidden = false;
+          if (typeof exitReturnBtn.focus === 'function') {
+            exitReturnBtn.focus();
+          }
+        }
+
+        function closeExitModal() {
+          if (exitModal.hidden) return;
+          exitModal.hidden = true;
+          if (exitTriggerEl && typeof exitTriggerEl.focus === 'function') {
+            exitTriggerEl.focus();
+          }
+          exitTriggerEl = null;
+        }
+
+        if (exitAppBtn) {
+          exitAppBtn.addEventListener('click', function () {
+            openExitModal(exitAppBtn);
+          });
+        }
+        if (exitCancelBtn) exitCancelBtn.addEventListener('click', closeExitModal);
+        if (exitReturnBtn) exitReturnBtn.addEventListener('click', closeExitModal);
+        if (exitConfirmBtn) exitConfirmBtn.addEventListener('click', showExitFarewell);
+        if (exitModal) {
+          exitModal.addEventListener('click', function (e) {
+            if (e.target === exitModal) closeExitModal();
+          });
+        }
+
         document.addEventListener('keydown', function (e) {
           if (e.key !== 'Escape') return;
-          if (!deleteModal.hidden) {
+          if (exitModal && !exitModal.hidden) {
+            closeExitModal();
+          } else if (!deleteModal.hidden) {
             closeDeleteModal();
           } else if (!addModal.hidden) {
             closeAddModal();
