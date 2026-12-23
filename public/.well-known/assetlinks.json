@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "id.ihyadigital.amalyaumi",
-        "sha256_cert_fingerprints": ["99:C0:D1:19:E9:0B:93:E1:6E:1E:EE:49:F8:EB:9F:71:92:0B:5B:1B:95:D3:44:2E:09:54:08:D0:76:6C:F9:53"]
+        "sha256_cert_fingerprints": ["99:C0:D1:19:E9:0B:93:E1:6E:1E:EE:49:F8:EB:9F:71:92:0B:5B:1B:95:D3:44:2E:09:54:08:D0:76:6C:F9:53",03:C5:5E:D7:16:83:53:EE:B1:D3:36:42:0E:F5:39:E7:0C:D5:08:20:A3:87:21:7D:5E:86:DD:AD:5A:23:8B:27]
       }
     }]
