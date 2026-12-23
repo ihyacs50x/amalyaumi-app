@@ -2,7 +2,7 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="theme-color" content="#14532d" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Catatan Kegiatan Harian</title>
     <meta name="description" content="Satu halaman buku catatan kegiatan harian dengan kalender Hijriah dan Masehi." />
@@ -18,25 +18,33 @@
         --font-display: "Lora", Georgia, serif;
         --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-        --paper-canvas: #f4f7fb;
+        --paper-canvas: #f3f6ef;
         --paper-sheet: #ffffff;
-        --paper-margin: #f8fafc;
-        --rule-light: #e2e8f0;
-        --rule-strong: #cbd5e1;
-        --border-sheet: #dbe4ef;
-        --ink-heading: #1e3a8a;
-        --ink-body: #0f172a;
-        --ink-muted: #64748b;
-        --ink-subtle: #475569;
-        --ink-blue: #1d4ed8;
-        --ink-blue-soft: #eff6ff;
-        --ink-blue-mid: #dbeafe;
-        --ink-red: #b91c1c;
-        --ink-red-soft: #fef2f2;
-        --ink-soft-blue: #f0f6ff;
-        --ink-hover-blue: #e0ecfe;
-        --ink-hover-row: #f8fbff;
-        --ink-hover-col: #eef4fc;
+        --paper-margin: #f7f9f3;
+        --rule-light: #e3e9da;
+        --rule-strong: #cbd6bd;
+        --border-sheet: #d4dfc6;
+        --ink-heading: #14532d;
+        --ink-body: #1a2e22;
+        --ink-muted: #637768;
+        --ink-subtle: #465c4e;
+        --ink-blue: #0f6e46;
+        --ink-blue-soft: #eef6f0;
+        --ink-blue-mid: #f5e7b8;
+        --ink-red: #b44132;
+        --ink-red-soft: #fdf2f0;
+        --ink-soft-blue: #fdfaf0;
+        --ink-hover-blue: #fcf6e3;
+        --ink-hover-row: #f7faf3;
+        --ink-hover-col: #f6f4e8;
+        --gold-ink: #8c620a;
+        --gold-accent: #c9961a;
+        --gold-soft: #fcf6e3;
+        --gold-mid: #f5e7b8;
+        --gold-bright: #f7e4a8;
+        --gold-border: #e8d089;
+        --process-bg: #e6f4f1;
+        --process-ink: #0f766e;
         --nav-height: 64px;
         --radius-card: 18px;
         --radius-btn: 12px;
@@ -154,7 +162,7 @@
 
       .exit-btn:hover {
         background-color: var(--ink-red-soft);
-        border-color: #fecaca;
+        border-color: #f2c6be;
         color: var(--ink-red);
       }
 
@@ -171,8 +179,8 @@
         margin-top: 16px;
         padding: 14px 16px;
         border-radius: 14px;
-        border: 1px solid #bfdbfe;
-        background-color: var(--ink-blue-soft);
+        border: 1px solid var(--gold-border);
+        background-color: var(--gold-soft);
       }
 
       .exit-advice-text {
@@ -188,7 +196,7 @@
         margin: 8px 0 0;
         font-size: 12px;
         font-weight: 600;
-        color: var(--ink-blue);
+        color: var(--gold-ink);
       }
 
       .header-meta-row {
@@ -245,8 +253,8 @@
         margin-top: 6px;
         padding: 12px 14px;
         border-radius: var(--radius-card);
-        border: 1px solid #bfdbfe;
-        background-color: #eff6ff;
+        border: 1px solid var(--gold-border);
+        background-color: var(--gold-soft);
       }
 
       .worship-icon {
@@ -258,8 +266,8 @@
         height: 34px;
         margin-top: 2px;
         border-radius: 10px;
-        background-color: #dbeafe;
-        color: var(--ink-blue);
+        background-color: var(--gold-mid);
+        color: var(--gold-ink);
       }
 
       .worship-body {
@@ -272,7 +280,7 @@
         font-size: 12px;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
-        color: var(--ink-blue);
+        color: var(--gold-ink);
       }
 
       .worship-title {
@@ -317,7 +325,7 @@
         border: 1px solid var(--border-sheet);
         background-color: var(--paper-sheet);
         padding: 18px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 3px rgba(20, 83, 45, 0.05);
       }
 
       .progress-main {
@@ -342,13 +350,13 @@
 
       .ring-track {
         fill: none;
-        stroke: #e2e8f0;
+        stroke: var(--rule-light);
         stroke-width: 6.5;
       }
 
       .ring-fill {
         fill: none;
-        stroke: var(--ink-blue);
+        stroke: var(--gold-accent);
         stroke-width: 6.5;
         stroke-linecap: round;
         transition: stroke-dashoffset 220ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -376,7 +384,7 @@
         margin: 0;
         font-size: 12.5px;
         font-weight: 600;
-        color: var(--ink-blue);
+        color: var(--gold-ink);
       }
 
       .progress-title {
@@ -437,7 +445,7 @@
       }
 
       .primary-btn:hover {
-        background-color: #1e40af;
+        background-color: #0b5637;
       }
 
       .primary-btn:focus-visible {
@@ -500,7 +508,7 @@
       }
 
       .danger-btn:hover {
-        background-color: #991b1b;
+        background-color: #963427;
       }
 
       .danger-btn:focus-visible {
@@ -551,7 +559,7 @@
       }
 
       .legend-sep {
-        color: #cbd5e1;
+        color: #b7c6ab;
       }
 
       .legend-done { color: var(--ink-blue); font-weight: 600; }
@@ -563,7 +571,7 @@
         border-radius: var(--radius-card);
         border: 1px solid var(--border-sheet);
         background-color: var(--paper-sheet);
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 3px rgba(20, 83, 45, 0.05);
       }
 
       .scroll-wrap {
@@ -662,7 +670,7 @@
       }
 
       .day-rel.is-today {
-        color: var(--ink-blue);
+        color: var(--gold-ink);
       }
 
       .g-num {
@@ -680,7 +688,7 @@
 
       .g-num.is-today {
         font-weight: 600;
-        color: var(--ink-blue);
+        color: var(--gold-ink);
         text-decoration: none;
       }
 
@@ -692,7 +700,7 @@
       }
 
       .d-short.is-today {
-        color: var(--ink-blue);
+        color: var(--ink-heading);
       }
 
       .h-num {
@@ -708,8 +716,8 @@
 
       .h-num.is-today {
         border-radius: 9999px;
-        background-color: var(--ink-blue);
-        color: #ffffff;
+        background-color: var(--ink-heading);
+        color: var(--gold-bright);
       }
 
       thead th.is-today,
@@ -879,7 +887,7 @@
         font-size: 11.5px;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
-        color: #94a3b8;
+        color: #94a096;
       }
 
       tfoot td.total-td:last-child {
@@ -911,7 +919,7 @@
         border: 1px solid var(--border-sheet);
         background-color: var(--paper-sheet);
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 3px rgba(20, 83, 45, 0.05);
       }
 
       .rubric-scroll {
@@ -979,12 +987,13 @@
 
       .predicate-emblem.is-mumtaz {
         background-color: var(--ink-heading);
-        color: #ffffff;
+        color: var(--gold-bright);
       }
 
       .predicate-emblem.is-jayyid {
-        background-color: var(--ink-blue-soft);
-        color: var(--ink-blue);
+        background-color: var(--gold-soft);
+        border: 1px solid var(--gold-border);
+        color: var(--gold-ink);
       }
 
       .predicate-emblem.is-muhasabah {
@@ -993,21 +1002,21 @@
       }
 
       .predicate-emblem.is-process {
-        background-color: #e0f2fe;
-        color: #0369a1;
+        background-color: var(--process-bg);
+        color: var(--process-ink);
       }
 
       .predicate-text.is-mumtaz { color: var(--ink-heading); }
-      .predicate-text.is-jayyid { color: var(--ink-blue); }
+      .predicate-text.is-jayyid { color: var(--gold-ink); }
       .predicate-text.is-muhasabah { color: var(--ink-red); }
-      .predicate-text.is-process { color: #0369a1; }
+      .predicate-text.is-process { color: var(--process-ink); }
 
       .monthly-list-card {
         border-radius: var(--radius-card);
         border: 1px solid var(--border-sheet);
         background-color: var(--paper-sheet);
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 3px rgba(20, 83, 45, 0.05);
       }
 
       .monthly-list-header {
@@ -1160,7 +1169,7 @@
         left: 0;
         right: 0;
         z-index: 40;
-        background-color: rgba(255, 255, 255, 0.94);
+        background-color: rgba(252, 253, 249, 0.94);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-top: 1px solid var(--border-sheet);
@@ -1218,12 +1227,12 @@
       }
 
       .nav-tab[aria-selected="true"] {
-        color: var(--ink-blue);
+        color: var(--ink-heading);
         font-weight: 600;
       }
 
       .nav-tab[aria-selected="true"] .nav-icon-pill {
-        background-color: var(--ink-blue-mid);
+        background-color: var(--gold-mid);
       }
 
       /* Contact Panel */
@@ -1231,7 +1240,7 @@
         border-radius: var(--radius-card);
         border: 1px solid var(--border-sheet);
         background-color: var(--paper-sheet);
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 3px rgba(20, 83, 45, 0.05);
         padding: 20px;
         display: flex;
         flex-direction: column;
@@ -1252,9 +1261,9 @@
         width: 44px;
         height: 44px;
         border-radius: 14px;
-        background-color: var(--ink-blue-soft);
-        border: 1px solid #bfdbfe;
-        color: var(--ink-blue);
+        background-color: var(--gold-soft);
+        border: 1px solid var(--gold-border);
+        color: var(--gold-ink);
       }
 
       .contact-title {
@@ -1325,7 +1334,7 @@
         padding: 10px 18px;
         border-radius: var(--radius-btn);
         border: 0;
-        background-color: #059669;
+        background-color: var(--ink-blue);
         color: #ffffff;
         font-family: var(--font-sans);
         font-size: 14px;
@@ -1336,11 +1345,11 @@
       }
 
       .contact-wa-btn:hover {
-        background-color: #047857;
+        background-color: #0b5637;
       }
 
       .contact-wa-btn:focus-visible {
-        outline: 2px solid #065f46;
+        outline: 2px solid var(--ink-heading);
         outline-offset: 2px;
       }
 
@@ -1358,9 +1367,9 @@
       }
 
       .contact-copy-btn.is-copied {
-        border-color: #86efac;
-        background-color: #f0fdf4;
-        color: #15803d;
+        border-color: var(--gold-border);
+        background-color: var(--gold-soft);
+        color: var(--gold-ink);
       }
 
       .contact-copy-note {
@@ -1394,7 +1403,7 @@
         align-items: flex-end;
         justify-content: center;
         padding: 0;
-        background-color: rgba(15, 23, 42, 0.44);
+        background-color: rgba(20, 46, 30, 0.44);
         animation: backdrop-fade 150ms ease;
       }
 
@@ -1410,7 +1419,7 @@
         border-bottom: 0;
         background-color: var(--paper-sheet);
         padding: 12px 22px calc(22px + env(safe-area-inset-bottom, 0px));
-        box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.14);
+        box-shadow: 0 -8px 32px rgba(20, 83, 45, 0.14);
         animation: sheet-rise 180ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
@@ -1418,7 +1427,7 @@
         width: 38px;
         height: 4px;
         border-radius: 9999px;
-        background-color: #cbd5e1;
+        background-color: var(--rule-strong);
         margin: 0 auto 16px;
       }
 
@@ -1573,13 +1582,13 @@
       }
 
       .field-input::placeholder {
-        color: #94a3b8;
+        color: #94a096;
       }
 
       .field-input:focus {
         outline: none;
-        border-color: var(--ink-blue);
-        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+        border-color: var(--gold-accent);
+        box-shadow: 0 0 0 3px rgba(201, 150, 26, 0.18);
       }
 
       .field-error {
@@ -1616,14 +1625,14 @@
       }
 
       .modal-choice-btn.is-done {
-        border: 1.5px solid #bfdbfe;
-        background-color: #eff6ff;
+        border: 1.5px solid #b6d9c1;
+        background-color: var(--ink-blue-soft);
         color: var(--ink-blue);
       }
 
       .modal-choice-btn.is-done:hover,
       .modal-choice-btn.is-done:focus-visible {
-        background-color: #dbeafe;
+        background-color: #ddeee2;
         border-color: var(--ink-blue);
       }
 
@@ -1634,14 +1643,14 @@
       }
 
       .modal-choice-btn.is-missed {
-        border: 1.5px solid #fecaca;
-        background-color: #fef2f2;
+        border: 1.5px solid #f2c6be;
+        background-color: var(--ink-red-soft);
         color: var(--ink-red);
       }
 
       .modal-choice-btn.is-missed:hover,
       .modal-choice-btn.is-missed:focus-visible {
-        background-color: #fee2e2;
+        background-color: #f9e2de;
         border-color: var(--ink-red);
       }
 
@@ -1682,7 +1691,7 @@
       }
 
       .modal-close-btn:hover {
-        background-color: #1e40af;
+        background-color: #0b5637;
       }
 
       .modal-close-btn:focus-visible {
@@ -1792,7 +1801,7 @@
           border-radius: 20px;
           border-bottom: 1px solid var(--border-sheet);
           padding: 24px;
-          box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+          box-shadow: 0 16px 40px rgba(20, 83, 45, 0.16);
           animation: card-rise 160ms cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -1820,8 +1829,7 @@
       }
     </style>
     <link rel="manifest" href="/amalyaumi-app/manifest.json" />
-<meta name="theme-color" content="#065f46" />
-<link rel="apple-touch-icon" href="/amalyaumi-app/icon-192.png" />
+    <link rel="apple-touch-icon" href="/amalyaumi-app/icon-192.png" />
 
   </head>
   <body>
@@ -2840,25 +2848,25 @@
             svg.setAttribute('width', '16');
             svg.setAttribute('height', '16');
             svg.setAttribute('stroke-width', '2.35');
-            svg.style.color = '#1d4ed8';
+            svg.style.color = '#0f6e46';
             path.setAttribute('d', 'M4.2 10.6 8.2 14.8 15.8 5.4');
           } else if (status === 'missed') {
             svg.setAttribute('width', '13.5');
             svg.setAttribute('height', '13.5');
             svg.setAttribute('stroke-width', '2.1');
-            svg.style.color = '#b91c1c';
+            svg.style.color = '#b44132';
             path.setAttribute('d', 'M5.2 5.2 14.8 14.8M14.8 5.2 5.2 14.8');
           } else if (status === 'na') {
             svg.setAttribute('width', '15');
             svg.setAttribute('height', '15');
             svg.setAttribute('stroke-width', '2');
-            svg.style.color = '#64748b';
+            svg.style.color = '#637768';
             path.setAttribute('d', 'M5.5 10h9');
           } else {
             svg.setAttribute('width', '14');
             svg.setAttribute('height', '14');
             svg.setAttribute('stroke-width', '1.85');
-            svg.style.color = '#94a3b8';
+            svg.style.color = '#94a096';
             path.setAttribute('d', 'M5.5 10h9');
           }
           svg.appendChild(path);
