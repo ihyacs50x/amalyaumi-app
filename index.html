@@ -298,6 +298,58 @@
         color: var(--ink-subtle);
       }
 
+      .worship-notif-row {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+      }
+
+      .worship-notif-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 34px;
+        padding: 5px 11px;
+        border-radius: 10px;
+        border: 1px solid var(--gold-border);
+        background-color: var(--paper-sheet);
+        color: var(--ink-heading);
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+      }
+
+      .worship-notif-btn:hover {
+        background-color: var(--gold-mid);
+      }
+
+      .worship-notif-btn.is-active {
+        background-color: var(--ink-heading);
+        border-color: var(--ink-heading);
+        color: var(--gold-bright);
+      }
+
+      .worship-notif-btn:focus-visible {
+        outline: 2px solid var(--ink-heading);
+        outline-offset: 2px;
+      }
+
+      .worship-notif-btn:active {
+        transform: scale(0.97);
+      }
+
+      .worship-notif-note {
+        margin: 0;
+        font-size: 11.5px;
+        line-height: 1.4;
+        color: var(--ink-muted);
+      }
+
       .view-panel {
         display: flex;
         flex-direction: column;
@@ -1870,6 +1922,16 @@
               <p id="worship-kicker" class="worship-kicker">Waktu ibadah sekarang</p>
               <p id="worship-title" class="worship-title"></p>
               <p id="worship-extra" class="worship-extra" hidden></p>
+              <div class="worship-notif-row">
+                <button id="worship-notif-btn" type="button" class="worship-notif-btn" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                  </svg>
+                  <span id="worship-notif-label">Aktifkan notifikasi</span>
+                </button>
+                <p id="worship-notif-note" class="worship-notif-note" aria-live="polite" hidden></p>
+              </div>
             </div>
           </div>
         </header>
@@ -2915,6 +2977,27 @@
         var worshipKicker = document.getElementById('worship-kicker');
         var worshipTitle = document.getElementById('worship-title');
         var worshipExtra = document.getElementById('worship-extra');
+        var worshipNotifBtn = document.getElementById('worship-notif-btn');
+        var worshipNotifLabel = document.getElementById('worship-notif-label');
+        var worshipNotifNote = document.getElementById('worship-notif-note');
+        var NOTIF_PREF_KEY = 'catatan-kegiatan-harian-notif-v1';
+        var NOTIF_WINDOW_KEY = 'catatan-kegiatan-harian-last-window-v1';
+
+        function loadNotifEnabled() {
+          try {
+            return window.localStorage.getItem(NOTIF_PREF_KEY) === '1';
+          } catch (_err) {
+            return false;
+          }
+        }
+
+        function saveNotifEnabled(flag) {
+          try {
+            window.localStorage.setItem(NOTIF_PREF_KEY, flag ? '1' : '0');
+          } catch (_err) {}
+        }
+
+        var notifEnabled = loadNotifEnabled();
 
         if (maghribInput) {
           maghribInput.value = maghribTime;
@@ -3057,6 +3140,7 @@
           }
 
           return {
+            windowKey: hijriIso + ':' + primary,
             timeLabel: timeLabel,
             hijriLabel: hDayName + ', ' + hDate + ' ' + hDay.hijriMonth,
             primary: primary,
@@ -3077,6 +3161,161 @@
             worshipExtra.textContent = '';
             worshipExtra.hidden = true;
           }
+        }
+
+        function renderNotifButton(noteText) {
+          if (!worshipNotifBtn || !worshipNotifLabel) return;
+          var supported = typeof window.Notification !== 'undefined';
+          var granted = supported && window.Notification.permission === 'granted';
+          var active = notifEnabled && granted;
+          worshipNotifBtn.classList.toggle('is-active', active);
+          worshipNotifBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (!supported) {
+            worshipNotifLabel.textContent = 'Notifikasi tidak didukung';
+          } else if (active) {
+            worshipNotifLabel.textContent = 'Notifikasi aktif';
+          } else if (window.Notification.permission === 'denied') {
+            worshipNotifLabel.textContent = 'Izin notifikasi diblokir';
+          } else {
+            worshipNotifLabel.textContent = 'Aktifkan notifikasi';
+          }
+          if (worshipNotifNote) {
+            if (noteText) {
+              worshipNotifNote.textContent = noteText;
+              worshipNotifNote.hidden = false;
+            } else {
+              worshipNotifNote.textContent = '';
+              worshipNotifNote.hidden = true;
+            }
+          }
+        }
+
+        function getSwRegistration() {
+          if (!navigator.serviceWorker || typeof navigator.serviceWorker.getRegistration !== 'function') {
+            return Promise.resolve(null);
+          }
+          return navigator.serviceWorker.getRegistration('/amalyaumi-app/').catch(function () { return null; });
+        }
+
+        function postSwMessage(payload) {
+          if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+            try {
+              navigator.serviceWorker.controller.postMessage(payload);
+              return Promise.resolve(true);
+            } catch (_err) {}
+          }
+          return getSwRegistration().then(function (reg) {
+            if (reg && reg.active) {
+              try {
+                reg.active.postMessage(payload);
+                return true;
+              } catch (_err) {}
+            }
+            return false;
+          });
+        }
+
+        function syncNotifConfigToSw() {
+          var allowed = typeof window.Notification !== 'undefined' && window.Notification.permission === 'granted';
+          postSwMessage({
+            type: 'UPDATE_NOTIF_CONFIG',
+            enabled: notifEnabled && allowed,
+            maghribTime: maghribTime
+          });
+        }
+
+        function registerPeriodicReminder() {
+          return getSwRegistration().then(function (reg) {
+            if (!reg || !('periodicSync' in reg)) return false;
+            return reg.periodicSync.register('worship-reminder', {
+              minInterval: 60 * 60 * 1000
+            }).then(function () { return true; }).catch(function () { return false; });
+          });
+        }
+
+        function unregisterPeriodicReminder() {
+          return getSwRegistration().then(function (reg) {
+            if (!reg || !('periodicSync' in reg)) return;
+            return reg.periodicSync.unregister('worship-reminder').catch(function () {});
+          });
+        }
+
+        function showLocalWorshipNotification(force) {
+          if (!notifEnabled || typeof window.Notification === 'undefined' || window.Notification.permission !== 'granted') {
+            return;
+          }
+          var ctx = getCurrentWorshipContext();
+          try {
+            var lastWin = window.localStorage.getItem(NOTIF_WINDOW_KEY);
+            if (!force && lastWin === ctx.windowKey) return;
+          } catch (_err) {}
+
+          syncNotifConfigToSw();
+          postSwMessage({
+            type: force ? 'SHOW_WORSHIP_NOTIFICATION_NOW' : 'CHECK_WORSHIP_NOTIFICATION'
+          }).then(function (sentToSw) {
+            if (!sentToSw) {
+              try {
+                var bodyLines = [ctx.timeLabel + ' · ' + ctx.hijriLabel];
+                if (ctx.extraText) bodyLines.push(ctx.extraText);
+                var n = new window.Notification(ctx.primary, {
+                  body: bodyLines.join('\n'),
+                  icon: '/amalyaumi-app/icon-192.png',
+                  tag: 'amalyaumi-worship'
+                });
+                n.onclick = function () {
+                  try { window.focus(); } catch (_err) {}
+                  n.close();
+                };
+              } catch (_err) {}
+            }
+            try {
+              window.localStorage.setItem(NOTIF_WINDOW_KEY, ctx.windowKey);
+            } catch (_err) {}
+          });
+        }
+
+        if (worshipNotifBtn) {
+          worshipNotifBtn.addEventListener('click', function () {
+            if (typeof window.Notification === 'undefined') {
+              renderNotifButton('Browser ini belum mendukung notifikasi.');
+              return;
+            }
+            if (notifEnabled && window.Notification.permission === 'granted') {
+              notifEnabled = false;
+              saveNotifEnabled(false);
+              syncNotifConfigToSw();
+              unregisterPeriodicReminder();
+              renderNotifButton('Pengingat notifikasi dinonaktifkan.');
+              return;
+            }
+            if (window.Notification.permission === 'denied') {
+              renderNotifButton('Aktifkan izin notifikasi di pengaturan browser/HP.');
+              return;
+            }
+            window.Notification.requestPermission().then(function (perm) {
+              if (perm === 'granted') {
+                notifEnabled = true;
+                saveNotifEnabled(true);
+                syncNotifConfigToSw();
+                registerPeriodicReminder().then(function (periodicOk) {
+                  renderNotifButton(
+                    periodicOk
+                      ? 'Aktif. Pengingat berkala dijadwalkan saat aplikasi ditutup di Android (mengikuti kebijakan baterai HP).'
+                      : 'Aktif. Di iOS atau tanpa dukungan latar belakang, pengingat muncul saat aplikasi dibuka/berpindah waktu.'
+                  );
+                });
+                showLocalWorshipNotification(true);
+              } else {
+                notifEnabled = false;
+                saveNotifEnabled(false);
+                syncNotifConfigToSw();
+                renderNotifButton('Izin notifikasi belum diberikan.');
+              }
+            }).catch(function () {
+              renderNotifButton('Tidak dapat meminta izin notifikasi di perangkat ini.');
+            });
+          });
         }
 
         var viewDaily = document.getElementById('view-daily');
@@ -4444,21 +4683,34 @@
             maghribTime = parseMaghribTime(maghribInput.value).value;
             maghribInput.value = maghribTime;
             saveMaghribTime(maghribTime);
+            syncNotifConfigToSw();
             syncHijriDay(true);
           });
         }
 
         document.addEventListener('visibilitychange', function () {
-          if (!document.hidden) syncHijriDay(false);
+          if (!document.hidden) {
+            syncHijriDay(false);
+            showLocalWorshipNotification(false);
+          }
         });
         window.addEventListener('focus', function () {
           syncHijriDay(false);
+          showLocalWorshipNotification(false);
         });
         window.addEventListener('resize', syncStickyHeaderOffset);
         if (typeof window.setInterval === 'function') {
-          window.setInterval(function () { syncHijriDay(false); }, 30000);
+          window.setInterval(function () {
+            syncHijriDay(false);
+            showLocalWorshipNotification(false);
+          }, 30000);
         }
 
+        renderNotifButton('');
+        syncNotifConfigToSw();
+        if (notifEnabled && typeof window.Notification !== 'undefined' && window.Notification.permission === 'granted') {
+          registerPeriodicReminder();
+        }
         render();
       })();
     </script>
