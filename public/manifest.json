@@ -1,0 +1,25 @@
+{
+  "name": "Amal Harian Muslim — Catatan Kegiatan Harian",
+  "short_name": "Amal Harian",
+  "description": "Aplikasi pencatat ibadah harian (Amal Yaumi), evaluasi mingguan dan bulanan Hijriah.",
+  "start_url": "/amalyaumi-app/",
+  "scope": "/amalyaumi-app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#065f46",
+  "icons": [
+    {
+      "src": "/amalyaumi-app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/amalyaumi-app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
