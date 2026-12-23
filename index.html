@@ -91,56 +91,33 @@
         gap: 6px;
       }
 
+      .header.is-compact-controls .header-period-title,
+      .header.is-compact-controls .header-meta-row,
+      .header.is-contact-mode .worship-banner {
+        display: none;
+      }
+
       .controls {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
-        gap: 8px;
+        justify-content: space-between;
+        gap: 12px;
       }
 
-      .select-wrap {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
+      .header.is-compact-controls .controls {
+        justify-content: flex-end;
       }
 
-      .select {
-        appearance: none;
-        -webkit-appearance: none;
-        cursor: pointer;
-        min-height: 44px;
-        border-radius: 12px;
-        border: 1px solid var(--border-sheet);
-        background-color: var(--paper-sheet);
-        padding: 6px 36px 6px 14px;
+      .header-period-title {
+        margin: 0;
+        min-width: 0;
         font-family: var(--font-display);
-        font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+        font-size: clamp(1.2rem, 3.2vw, 1.65rem);
         font-weight: 600;
         line-height: 1.2;
         letter-spacing: -0.015em;
-        color: var(--ink-heading);
-        transition: border-color 150ms ease, background-color 150ms ease;
-      }
-
-      .select-year {
         font-variant-numeric: tabular-nums;
-      }
-
-      .select:hover {
-        border-color: var(--rule-strong);
-      }
-
-      .select:focus-visible {
-        outline: 2px solid var(--ink-blue);
-        outline-offset: 2px;
-      }
-
-      .select-chevron {
-        pointer-events: none;
-        position: absolute;
-        right: 11px;
-        width: 16px;
-        height: 16px;
         color: var(--ink-heading);
       }
 
@@ -151,18 +128,28 @@
         justify-content: center;
         gap: 6px;
         flex-shrink: 0;
-        min-height: 44px;
-        padding: 8px 13px;
-        border-radius: 12px;
+        min-height: 40px;
+        padding: 6px 12px;
+        border-radius: 11px;
         border: 1px solid var(--border-sheet);
         background-color: var(--paper-sheet);
         color: var(--ink-subtle);
         font-family: var(--font-sans);
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
+        line-height: 1;
         white-space: nowrap;
         cursor: pointer;
         transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+      }
+
+      @media (min-width: 640px) {
+        .exit-btn {
+          min-height: 42px;
+          padding: 8px 14px;
+          font-size: 13.5px;
+          border-radius: 12px;
+        }
       }
 
       .exit-btn:hover {
@@ -1840,25 +1827,11 @@
   <body>
     <main class="page">
       <div class="container">
-        <header class="header">
-          <h1 id="page-title" class="sr-only">Catatan Kegiatan Harian</h1>
+        <header id="app-header" class="header">
           <div class="controls">
-            <div class="select-wrap">
-              <label for="hijri-month-select" class="sr-only">Pilih bulan Hijriah</label>
-              <select id="hijri-month-select" class="select"></select>
-              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </div>
-            <div class="select-wrap">
-              <label for="hijri-year-select" class="sr-only">Pilih tahun Hijriah</label>
-              <select id="hijri-year-select" class="select select-year"></select>
-              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </div>
+            <h1 id="page-title" class="header-period-title">Catatan Kegiatan Harian</h1>
             <button id="exit-app-btn" type="button" class="exit-btn" aria-label="Keluar dari aplikasi">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                 <polyline points="16 17 21 12 16 7"></polyline>
                 <line x1="21" y1="12" x2="9" y2="12"></line>
@@ -2921,11 +2894,10 @@
           customActivities: loadCustomActivities()
         };
 
-        var monthSelect = document.getElementById('hijri-month-select');
-        var yearSelect = document.getElementById('hijri-year-select');
         var maghribInput = document.getElementById('maghrib-time-input');
         var pageTitle = document.getElementById('page-title');
         var rangeEl = document.getElementById('gregorian-range');
+        var appHeader = document.getElementById('app-header');
         var worshipBanner = document.getElementById('worship-banner');
         var worshipKicker = document.getElementById('worship-kicker');
         var worshipTitle = document.getElementById('worship-title');
@@ -4052,6 +4024,10 @@
           viewCategory.hidden = !isCategory;
           viewMonthly.hidden = !isMonthly;
           if (viewContact) viewContact.hidden = !isContact;
+          if (appHeader) {
+            appHeader.classList.toggle('is-compact-controls', !isDaily);
+            appHeader.classList.toggle('is-contact-mode', isContact);
+          }
           if (worshipBanner) worshipBanner.hidden = isContact;
           tabDaily.setAttribute('aria-selected', isDaily ? 'true' : 'false');
           tabCategory.setAttribute('aria-selected', isCategory ? 'true' : 'false');
@@ -4137,23 +4113,6 @@
             }
           });
         }
-
-        for (var mi = 0; mi < HIJRI_MONTH_NAMES.length; mi++) {
-          var mOpt = document.createElement('option');
-          mOpt.value = String(mi + 1);
-          mOpt.textContent = HIJRI_MONTH_NAMES[mi];
-          monthSelect.appendChild(mOpt);
-        }
-
-        for (var yi = 0; yi < HIJRI_YEARS.length; yi++) {
-          var yOpt = document.createElement('option');
-          yOpt.value = String(HIJRI_YEARS[yi]);
-          yOpt.textContent = HIJRI_YEARS[yi] + ' H';
-          yearSelect.appendChild(yOpt);
-        }
-
-        monthSelect.value = String(state.month);
-        yearSelect.value = String(state.year);
 
         var colElements = {};
         var totalCells = {};
@@ -4475,16 +4434,6 @@
             syncHijriDay(true);
           });
         }
-
-        monthSelect.addEventListener('change', function () {
-          state.month = Number(monthSelect.value);
-          render();
-        });
-
-        yearSelect.addEventListener('change', function () {
-          state.year = Number(yearSelect.value);
-          render();
-        });
 
         document.addEventListener('visibilitychange', function () {
           if (!document.hidden) syncHijriDay(false);
