@@ -144,10 +144,103 @@
         color: var(--ink-heading);
       }
 
+      .header-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+      }
+
       .subtitle {
         margin: 0;
         font-size: 13.5px;
         color: var(--ink-muted);
+      }
+
+      .maghrib-setting {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .maghrib-input {
+        min-height: 32px;
+        padding: 2px 8px;
+        border-radius: 8px;
+        border: 1px solid var(--border-sheet);
+        background-color: var(--paper-sheet);
+        color: var(--ink-heading);
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        transition: border-color 150ms ease;
+      }
+
+      .maghrib-input:hover {
+        border-color: var(--rule-strong);
+      }
+
+      .maghrib-input:focus-visible {
+        outline: 2px solid var(--ink-blue);
+        outline-offset: 2px;
+      }
+
+      .worship-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 6px;
+        padding: 12px 14px;
+        border-radius: var(--radius-card);
+        border: 1px solid #bfdbfe;
+        background-color: #eff6ff;
+      }
+
+      .worship-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        margin-top: 2px;
+        border-radius: 10px;
+        background-color: #dbeafe;
+        color: var(--ink-blue);
+      }
+
+      .worship-body {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .worship-kicker {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-blue);
+      }
+
+      .worship-title {
+        margin: 2px 0 0;
+        font-size: 14.5px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--ink-heading);
+      }
+
+      .worship-extra {
+        margin: 3px 0 0;
+        font-size: 12.5px;
+        line-height: 1.4;
+        color: var(--ink-subtle);
       }
 
       .view-panel {
@@ -1483,7 +1576,26 @@
               </svg>
             </div>
           </div>
-          <p id="gregorian-range" class="subtitle"></p>
+          <div class="header-meta-row">
+            <p id="gregorian-range" class="subtitle"></p>
+            <label class="maghrib-setting" for="maghrib-time-input">
+              <span>Ganti hari Maghrib</span>
+              <input id="maghrib-time-input" type="time" class="maghrib-input" value="18:00" aria-label="Waktu Maghrib untuk pergantian hari Hijriah" />
+            </label>
+          </div>
+          <div id="worship-banner" class="worship-banner" aria-live="polite">
+            <span class="worship-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8.5"></circle>
+                <path d="M12 7.5V12l3 1.8"></path>
+              </svg>
+            </span>
+            <div class="worship-body">
+              <p id="worship-kicker" class="worship-kicker">Waktu ibadah sekarang</p>
+              <p id="worship-title" class="worship-title"></p>
+              <p id="worship-extra" class="worship-extra" hidden></p>
+            </div>
+          </div>
         </header>
 
         <!-- Tab 1: Catatan Harian -->
@@ -1750,6 +1862,8 @@
       (function () {
         var STORAGE_KEY = 'catatan-kegiatan-harian-v2';
         var CUSTOM_KEY = 'catatan-kegiatan-harian-custom-v1';
+        var MAGHRIB_KEY = 'catatan-kegiatan-harian-maghrib-v1';
+        var DEFAULT_MAGHRIB_TIME = '18:00';
         var RING_CIRCUMFERENCE = 2 * Math.PI * 30;
         var STATUS_LABEL = {
           empty: 'Belum ditandai (–)',
@@ -2163,9 +2277,42 @@
           return n < 10 ? '0' + n : String(n);
         }
 
-        function getLocalTodayIso() {
-          var now = new Date();
-          return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+        function parseMaghribTime(raw) {
+          var m = /^(\d{2}):(\d{2})$/.exec(String(raw || ''));
+          if (!m) return { hour: 18, minute: 0, value: DEFAULT_MAGHRIB_TIME };
+          var hh = Number(m[1]);
+          var mm = Number(m[2]);
+          if (hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+            return { hour: 18, minute: 0, value: DEFAULT_MAGHRIB_TIME };
+          }
+          return { hour: hh, minute: mm, value: m[1] + ':' + m[2] };
+        }
+
+        function loadMaghribTime() {
+          try {
+            var saved = window.localStorage.getItem(MAGHRIB_KEY);
+            return parseMaghribTime(saved).value;
+          } catch (_err) {
+            return DEFAULT_MAGHRIB_TIME;
+          }
+        }
+
+        function saveMaghribTime(val) {
+          try {
+            window.localStorage.setItem(MAGHRIB_KEY, parseMaghribTime(val).value);
+          } catch (_err) {}
+        }
+
+        function getLocalTodayIso(maghribValue, referenceDate) {
+          var now = referenceDate || new Date();
+          var cutoff = parseMaghribTime(maghribValue);
+          var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          var nowMinutes = now.getHours() * 60 + now.getMinutes();
+          var cutoffMinutes = cutoff.hour * 60 + cutoff.minute;
+          if (nowMinutes >= cutoffMinutes) {
+            dt.setDate(dt.getDate() + 1);
+          }
+          return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
         }
 
         function findHijriPeriod(iso) {
@@ -2362,7 +2509,8 @@
           return svg;
         }
 
-        var todayIso = getLocalTodayIso();
+        var maghribTime = loadMaghribTime();
+        var todayIso = getLocalTodayIso(maghribTime);
         var initial = findHijriPeriod(todayIso);
         var state = {
           year: initial.year,
@@ -2374,8 +2522,174 @@
 
         var monthSelect = document.getElementById('hijri-month-select');
         var yearSelect = document.getElementById('hijri-year-select');
+        var maghribInput = document.getElementById('maghrib-time-input');
         var pageTitle = document.getElementById('page-title');
         var rangeEl = document.getElementById('gregorian-range');
+        var worshipKicker = document.getElementById('worship-kicker');
+        var worshipTitle = document.getElementById('worship-title');
+        var worshipExtra = document.getElementById('worship-extra');
+
+        if (maghribInput) {
+          maghribInput.value = maghribTime;
+        }
+
+        function normalizeMinutes(m) {
+          var v = m % 1440;
+          return v < 0 ? v + 1440 : v;
+        }
+
+        function isInMinuteRange(nowMins, startMins, endMins) {
+          var s = normalizeMinutes(startMins);
+          var e = normalizeMinutes(endMins);
+          if (s <= e) return nowMins >= s && nowMins <= e;
+          return nowMins >= s || nowMins <= e;
+        }
+
+        function getCurrentWorshipContext(referenceDate) {
+          var now = referenceDate || new Date();
+          var nowMins = now.getHours() * 60 + now.getMinutes();
+          var timeLabel = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+          var cutoff = parseMaghribTime(maghribTime);
+          var maghribMins = cutoff.hour * 60 + cutoff.minute;
+          var shift = maghribMins - 1080;
+
+          var hijriIso = getLocalTodayIso(maghribTime, now);
+          var period = findHijriPeriod(hijriIso);
+          var pDays = buildDays(period.year, period.month);
+          var hDay = pDays[0];
+          for (var i = 0; i < pDays.length; i++) {
+            if (pDays[i].key === hijriIso) {
+              hDay = pDays[i];
+              break;
+            }
+          }
+
+          var hMonth = period.month;
+          var hDate = hDay.hijriDay;
+          var hDayName = hDay.dayFull;
+          var isEvening = isInMinuteRange(nowMins, maghribMins, maghribMins + 419);
+
+          var isRamadhan = hMonth === 9;
+          var isIdulFitri = hMonth === 10 && hDate === 1;
+          var isIdulAdha = hMonth === 12 && hDate === 10;
+          var isTasyrik = hMonth === 12 && (hDate === 11 || hDate === 12 || hDate === 13);
+          var isNoFastDay = isIdulFitri || isIdulAdha || isTasyrik;
+
+          var primary = 'Istirahat & Dzikir';
+          var extras = [];
+          function addExtra(text) {
+            if (text && extras.indexOf(text) === -1 && primary.indexOf(text) === -1) {
+              extras.push(text);
+            }
+          }
+
+          // 1. Daily worship window (shifted relative to user Maghrib time)
+          if (isInMinuteRange(nowMins, maghribMins, maghribMins + 69)) {
+            primary = "Sholat Maghrib, Ba'diyah & ODOJ";
+          } else if (isInMinuteRange(nowMins, maghribMins + 70, 1289 + shift)) {
+            primary = "Sholat Isya & Ba'diyah";
+            if (isRamadhan) addExtra('Sholat Tarawih');
+            else addExtra('Persiapan Tidur Cepat & Wudhu Tidur');
+          } else if (isInMinuteRange(nowMins, 1290 + shift, 59 + shift)) {
+            primary = 'Wudhu Tidur & Tidur Cepat';
+            if (isRamadhan) addExtra('Sholat Tarawih / Witir');
+            else addExtra('Witir bila khawatir tak terbangun');
+          } else if (isInMinuteRange(nowMins, 60 + shift, 269 + shift)) {
+            primary = 'Tahajud, Witir & Istighfar';
+            if (isRamadhan && isInMinuteRange(nowMins, 180 + shift, 269 + shift)) {
+              addExtra('Waktu Sahur');
+            }
+          } else if (isInMinuteRange(nowMins, 270 + shift, 344 + shift)) {
+            primary = 'Shalat Fajar, Shalat Subuh & Dzikir Pagi';
+          } else if (isInMinuteRange(nowMins, 345 + shift, 359 + shift)) {
+            primary = 'Waktu Syuruq & Dzikir Pagi';
+          } else if (isInMinuteRange(nowMins, 360 + shift, 719 + shift)) {
+            primary = 'Sholat Dluha & Shodaqoh Pagi';
+          } else if (isInMinuteRange(nowMins, 720 + shift, 899 + shift)) {
+            if (hDayName === 'Jumat') {
+              primary = 'Sholat Jumat';
+            } else {
+              primary = "Sholat Zuhr & Qobliyah + Ba'diyah";
+            }
+            if (isInMinuteRange(nowMins, 780 + shift, 870 + shift)) {
+              addExtra('Qailulah');
+            }
+          } else if (isInMinuteRange(nowMins, 900 + shift, 989 + shift)) {
+            primary = 'Sholat Asar';
+            addExtra('Riyadhoh');
+          } else {
+            primary = 'Dzikir Petang';
+            if (hDayName === 'Jumat') {
+              addExtra('Perbanyak doa waktu mustajab Jumat');
+            }
+          }
+
+          // 2. Day, Hijri date & Hijri month moments (including outside table)
+          if (isIdulFitri) {
+            addExtra('Hari Raya Idul Fitri');
+          } else if (isIdulAdha) {
+            addExtra('Hari Raya Idul Adha & Ibadah Qurban');
+          } else if (isTasyrik) {
+            addExtra('Hari Tasyrik — perbanyak takbir & dzikir');
+          } else if (isRamadhan) {
+            if (hDate >= 21 && isEvening) {
+              addExtra('10 malam terakhir Ramadhan — buru Lailatul Qadar');
+            } else {
+              addExtra('Puasa Ramadhan & tadarus Al-Qur\'an');
+            }
+          } else {
+            if (hMonth === 12 && hDate >= 1 && hDate <= 9) {
+              if (hDate === 9) addExtra('Puasa Arafah');
+              addExtra('10 hari awal Dzulhijjah — perbanyak amal shalih');
+            } else if (hMonth === 1 && hDate === 9) {
+              addExtra("Puasa Tasu'a");
+            } else if (hMonth === 1 && hDate === 10) {
+              addExtra('Puasa Asyura');
+            } else if (hMonth === 1) {
+              addExtra('Bulan Muharram — anjuran puasa sunnah');
+            } else if (hMonth === 10 && hDate >= 2) {
+              addExtra('Puasa Sunnah 6 Hari Syawal');
+            }
+          }
+
+          if (hDayName === 'Jumat') {
+            addExtra('Surah Al-Kahfi & perbanyak Shalawat');
+          }
+
+          if (!isNoFastDay && !isRamadhan) {
+            if (hDayName === 'Senin' || hDayName === 'Kamis') {
+              addExtra((isEvening ? 'Niat Puasa Sunnah ' : 'Puasa Sunnah ') + hDayName);
+            }
+            if (hDate >= 13 && hDate <= 15) {
+              addExtra('Puasa Ayyamul Bidh');
+            }
+          }
+
+          if (hDate === 17 || hDate === 19 || hDate === 21) {
+            addExtra('Rekomendasi Berbekam');
+          }
+
+          return {
+            timeLabel: timeLabel,
+            hijriLabel: hDayName + ', ' + hDate + ' ' + hDay.hijriMonth,
+            primary: primary,
+            extraText: extras.length > 0 ? 'Juga dianjurkan: ' + extras.join(' · ') : ''
+          };
+        }
+
+        function updateWorshipBanner(referenceDate) {
+          if (!worshipKicker || !worshipTitle || !worshipExtra) return;
+          var ctx = getCurrentWorshipContext(referenceDate);
+          worshipKicker.textContent = 'Waktu ibadah sekarang · ' + ctx.timeLabel + ' · ' + ctx.hijriLabel;
+          worshipTitle.textContent = ctx.primary;
+          if (ctx.extraText) {
+            worshipExtra.textContent = ctx.extraText;
+            worshipExtra.hidden = false;
+          } else {
+            worshipExtra.textContent = '';
+            worshipExtra.hidden = true;
+          }
+        }
 
         var viewDaily = document.getElementById('view-daily');
         var viewCategory = document.getElementById('view-category');
@@ -3317,6 +3631,7 @@
           rangeEl.textContent = formatRange(days);
           gridSection.setAttribute('aria-label', 'Tabel kegiatan harian bulan ' + monthName + ' ' + state.year + ' H');
 
+          updateWorshipBanner();
           updateDailyProgressCard(days);
           renderMonthlySummary(days);
 
@@ -3521,6 +3836,34 @@
           }
         }
 
+        function syncHijriDay(forceRender) {
+          var prevIso = todayIso;
+          var prevPeriod = findHijriPeriod(prevIso);
+          var nextIso = getLocalTodayIso(maghribTime);
+          if (nextIso !== prevIso) {
+            todayIso = nextIso;
+            var nextPeriod = findHijriPeriod(nextIso);
+            if (state.year === prevPeriod.year && state.month === prevPeriod.month) {
+              state.year = nextPeriod.year;
+              state.month = nextPeriod.month;
+            }
+            render();
+          } else if (forceRender) {
+            render();
+          } else {
+            updateWorshipBanner();
+          }
+        }
+
+        if (maghribInput) {
+          maghribInput.addEventListener('change', function () {
+            maghribTime = parseMaghribTime(maghribInput.value).value;
+            maghribInput.value = maghribTime;
+            saveMaghribTime(maghribTime);
+            syncHijriDay(true);
+          });
+        }
+
         monthSelect.addEventListener('change', function () {
           state.month = Number(monthSelect.value);
           render();
@@ -3530,6 +3873,16 @@
           state.year = Number(yearSelect.value);
           render();
         });
+
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) syncHijriDay(false);
+        });
+        window.addEventListener('focus', function () {
+          syncHijriDay(false);
+        });
+        if (typeof window.setInterval === 'function') {
+          window.setInterval(function () { syncHijriDay(false); }, 30000);
+        }
 
         render();
       })();
