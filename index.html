@@ -1927,7 +1927,7 @@
           },
           {
             id: 3,
-            name: 'ODOJ',
+            name: "Tilawah Al-Qur'an",
             done: [
               { t: 'Sebaik-baik kalian adalah orang yang mempelajari Al-Qur\'an dan mengajarkannya.', s: 'HR. Bukhari no. 5027' },
               { t: 'Bacalah Al-Qur\'an, karena sesungguhnya ia akan datang pada hari kiamat sebagai pemberi syafaat bagi para pembacanya.', s: 'HR. Muslim no. 804' },
@@ -1970,7 +1970,7 @@
           },
           {
             id: 6,
-            name: 'Tidur Cepat',
+            name: 'Tidur Malam Lebih Awal',
             done: [
               { t: 'Rasulullah ﷺ membenci tidur sebelum shalat Isya dan berbincang-bincang tanpa keperluan sesudahnya.', s: 'HR. Bukhari no. 568' },
               { t: 'Tidur lebih awal selepas Isya adalah kebiasaan sehat Nabi ﷺ agar tubuh kuat dan ringan menyambut waktu fajar.', s: 'HR. Bukhari no. 547 & Muslim no. 647' },
@@ -1984,7 +1984,7 @@
           },
           {
             id: 7,
-            name: 'Wudhu Tidur',
+            name: 'Wudhu Sebelum Tidur',
             done: [
               { t: 'Apabila engkau mendatangi tempat tidurmu, berwudhulah sebagaimana wudhumu untuk shalat, lalu berbaringlah di sisi kananmu; bila wafat malam itu engkau di atas fitrah.', s: 'HR. Bukhari no. 247 & Muslim no. 2710' },
               { t: 'Nabi ﷺ biasa bila hendak tidur dalam keadaan belum suci, beliau berwudhu terlebih dahulu sebagaimana wudhu untuk shalat.', s: 'HR. Bukhari no. 288 & Muslim no. 307' },
@@ -2111,6 +2111,7 @@
           {
             id: 16,
             name: "Qobliyah + Ba'diyah",
+            note: 'Zuhr',
             done: [
               { t: 'Barangsiapa shalat dua belas rakaat sunnah rawatib sehari semalam, Allah akan membangunkan baginya sebuah rumah di surga.', s: 'HR. Muslim no. 728' },
               { t: 'Nabi ﷺ tidak pernah meninggalkan empat rakaat sebelum Dzuhur dan dua rakaat sesudahnya.', s: 'HR. Bukhari no. 1180 & Muslim no. 729' },
@@ -2180,7 +2181,7 @@
           },
           {
             id: 21,
-            name: 'Puasa S & K',
+            name: 'Puasa Senin Kamis',
             done: [
               { t: 'Berbagai amalan dihadapkan kepada Allah pada hari Senin dan Kamis, maka aku suka bila amalanku dihadapkan dalam keadaan aku sedang berpuasa.', s: 'HR. Tirmidzi no. 747 (dinilai shahih oleh al-Albani)' },
               { t: 'Ketika ditanya tentang puasa hari Senin, Nabi ﷺ menjawab: "Itu adalah hari aku dilahirkan dan hari wahyu pertama diturunkan kepadaku."', s: 'HR. Muslim no. 1162' },
@@ -2194,7 +2195,7 @@
           },
           {
             id: 22,
-            name: 'Ayyamul Bidh',
+            name: 'Puasa Ayyamul Bidh',
             done: [
               { t: 'Kekasihku ﷺ mewasiatkan tiga hal: berpuasa tiga hari setiap bulan (Ayyamul Bidh), dua rakaat shalat Dhuha, dan shalat witir sebelum tidur.', s: 'HR. Bukhari no. 1981 & Muslim no. 721' },
               { t: 'Puasa tiga hari setiap bulan bernilai seperti berpuasa sepanjang masa (satu tahun penuh bila dilakukan rutin).', s: 'HR. Bukhari no. 1979 & Muslim no. 1159' },
@@ -2598,13 +2599,13 @@
 
           // 1. Daily worship window (shifted relative to user Maghrib time)
           if (isInMinuteRange(nowMins, maghribMins, maghribMins + 69)) {
-            primary = "Sholat Maghrib, Ba'diyah & ODOJ";
+            primary = "Sholat Maghrib, Ba'diyah & Tilawah Al-Qur'an";
           } else if (isInMinuteRange(nowMins, maghribMins + 70, 1289 + shift)) {
             primary = "Sholat Isya & Ba'diyah";
             if (isRamadhan) addExtra('Sholat Tarawih');
-            else addExtra('Persiapan Tidur Cepat & Wudhu Tidur');
+            else addExtra('Persiapan Tidur Malam Lebih Awal & Wudhu Sebelum Tidur');
           } else if (isInMinuteRange(nowMins, 1290 + shift, 59 + shift)) {
-            primary = 'Wudhu Tidur & Tidur Cepat';
+            primary = 'Wudhu Sebelum Tidur & Tidur Malam Lebih Awal';
             if (isRamadhan) addExtra('Sholat Tarawih / Witir');
             else addExtra('Witir bila khawatir tak terbangun');
           } else if (isInMinuteRange(nowMins, 60 + shift, 269 + shift)) {
@@ -2622,7 +2623,7 @@
             if (hDayName === 'Jumat') {
               primary = 'Sholat Jumat';
             } else {
-              primary = "Sholat Zuhr & Qobliyah + Ba'diyah";
+              primary = "Sholat Zuhr & Qobliyah + Ba'diyah (Zuhr)";
             }
             if (isInMinuteRange(nowMins, 780 + shift, 870 + shift)) {
               addExtra('Qailulah');
