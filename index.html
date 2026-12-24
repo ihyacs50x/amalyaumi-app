@@ -748,16 +748,30 @@
         border-bottom: 1px solid var(--rule-strong);
         background-color: var(--paper-margin);
         padding: 10px 10px;
-        vertical-align: bottom;
+        vertical-align: top;
         font-size: 11px;
         font-weight: 500;
         color: var(--ink-muted);
       }
 
       .axis-labels {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
+        display: grid;
+        grid-template-rows: 14px 18px 18px 22px;
+        row-gap: 3px;
+        justify-items: start;
+        align-items: center;
+        line-height: 1;
+      }
+
+      .axis-labels > span {
+        display: inline-flex;
+        align-items: center;
+        height: 100%;
+        white-space: nowrap;
+      }
+
+      .axis-spacer {
+        visibility: hidden;
       }
 
       .axis-hijri {
@@ -771,6 +785,7 @@
         border-bottom: 1px solid var(--rule-strong);
         border-right: 1px solid var(--rule-light);
         padding: 10px 1px;
+        vertical-align: top;
         text-align: center;
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
@@ -788,14 +803,22 @@
       }
 
       .day-stack {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-rows: 14px 18px 18px 22px;
+        row-gap: 3px;
+        justify-items: center;
         align-items: center;
-        gap: 3px;
         line-height: 1;
       }
 
+      .day-stack > span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
       .day-rel {
+        height: 100%;
         font-family: var(--font-sans);
         font-size: 9.5px;
         font-weight: 600;
@@ -809,6 +832,7 @@
       }
 
       .g-num {
+        height: 100%;
         font-size: 11px;
         font-weight: 400;
         color: var(--ink-muted);
@@ -828,7 +852,7 @@
       }
 
       .d-short {
-        padding: 2px 0;
+        height: 100%;
         font-size: 11px;
         font-weight: 600;
         color: var(--ink-heading);
@@ -839,11 +863,8 @@
       }
 
       .h-num {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        height: 20px;
-        min-width: 20px;
+        height: 22px;
+        min-width: 22px;
         font-size: 11px;
         font-weight: 600;
         color: var(--ink-body);
@@ -5134,6 +5155,10 @@
           var axisWrap = document.createElement('div');
           axisWrap.className = 'axis-labels';
           var currentTodayDay = visibleDays[1];
+          var l0 = document.createElement('span');
+          l0.className = 'axis-spacer';
+          l0.setAttribute('aria-hidden', 'true');
+          l0.textContent = '\u00a0';
           var l1 = document.createElement('span');
           l1.textContent = 'Masehi (' + currentTodayDay.gregorianMonthFull + ')';
           var l2 = document.createElement('span');
@@ -5141,6 +5166,7 @@
           var l3 = document.createElement('span');
           l3.className = 'axis-hijri';
           l3.textContent = 'Hijriah (' + currentTodayDay.hijriMonth + ')';
+          axisWrap.appendChild(l0);
           axisWrap.appendChild(l1);
           axisWrap.appendChild(l2);
           axisWrap.appendChild(l3);
