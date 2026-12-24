@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amalyaumi-app-v4';
+const CACHE_NAME = 'amalyaumi-app-v5';
 const CONFIG_CACHE = 'amalyaumi-config-v1';
 const CONFIG_KEY = '/amalyaumi-app/__notif_config__';
 const APP_URL = '/amalyaumi-app/';

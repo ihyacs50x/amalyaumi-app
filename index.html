@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="is-intro-active">
   <head>
     <meta charset="UTF-8" />
     <meta name="theme-color" content="#14532d" />
@@ -2237,8 +2237,8 @@
     <link rel="apple-touch-icon" href="/amalyaumi-app/icon-192.png" />
 
   </head>
-  <body>
-    <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+  <body class="is-intro-active">
+    <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
       <div class="intro-content">
         <p id="intro-title" class="intro-kicker">Perkataan Al-Hasan Al-Bashri <em>rahimahullah</em></p>
         <div class="intro-rule" aria-hidden="true">
@@ -2258,20 +2258,6 @@
         </div>
       </div>
     </div>
-    <script>
-      (function () {
-        try {
-          if (window.localStorage.getItem('catatan-kegiatan-harian-intro-seen-v2') !== '1') {
-            var ov = document.getElementById('intro-overlay');
-            if (ov) {
-              ov.hidden = false;
-              document.documentElement.classList.add('is-intro-active');
-              document.body.classList.add('is-intro-active');
-            }
-          }
-        } catch (_err) {}
-      })();
-    </script>
     <main class="page">
       <div class="container">
         <header id="app-header" class="header">
@@ -5432,20 +5418,12 @@
         }
         render();
 
-        var INTRO_SEEN_KEY = 'catatan-kegiatan-harian-intro-seen-v2';
         var introOverlay = document.getElementById('intro-overlay');
         var introTimer = null;
         var introExitTimer = null;
         var introExiting = false;
 
-        function markIntroSeen() {
-          try {
-            window.localStorage.setItem(INTRO_SEEN_KEY, '1');
-          } catch (_err) {}
-        }
-
         function finishIntroAndStartGeo() {
-          markIntroSeen();
           if (introOverlay) {
             introOverlay.hidden = true;
             introOverlay.classList.remove('is-exiting');
@@ -5469,7 +5447,6 @@
         function dismissIntroOverlay() {
           if (!introOverlay || introOverlay.hidden || introExiting) return;
           introExiting = true;
-          markIntroSeen();
           if (introTimer) {
             window.clearTimeout(introTimer);
             introTimer = null;
@@ -5490,8 +5467,7 @@
           introTimer = window.setTimeout(dismissIntroOverlay, 6600);
         }
 
-        var shouldShowIntro = introOverlay && !introOverlay.hidden;
-        if (shouldShowIntro) {
+        if (introOverlay && !introOverlay.hidden) {
           introOverlay.addEventListener('click', dismissIntroOverlay);
           document.addEventListener('keydown', onIntroKeydown);
           if (!document.hidden) {
@@ -5505,7 +5481,6 @@
             });
           }
         } else {
-          markIntroSeen();
           requestLocalMaghribCoords();
         }
       })();
