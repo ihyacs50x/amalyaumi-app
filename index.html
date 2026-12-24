@@ -4180,7 +4180,7 @@
         }
 
         function updateWorshipBanner(referenceDate) {
-          if (worshipBanner) worshipBanner.hidden = state.activeTab === 'contact';
+          if (worshipBanner) worshipBanner.hidden = state.activeTab !== 'daily';
           if (!worshipKicker || !worshipTitle || !worshipExtra) return;
           var ctx = getCurrentWorshipContext(referenceDate);
           worshipKicker.textContent = 'Waktu ibadah sekarang · ' + ctx.timeLabel + ' · ' + ctx.hijriLabel;
@@ -5751,9 +5751,9 @@
           if (appHeader) {
             appHeader.classList.toggle('is-compact-controls', !isDaily);
             appHeader.classList.toggle('is-contact-mode', isContact);
-            appHeader.classList.toggle('is-hide-banner', isMonthly || isContact);
+            appHeader.classList.toggle('is-hide-banner', !isDaily);
           }
-          if (worshipBanner) worshipBanner.hidden = isMonthly || isContact;
+          if (worshipBanner) worshipBanner.hidden = !isDaily;
           tabDaily.setAttribute('aria-selected', isDaily ? 'true' : 'false');
           tabCategory.setAttribute('aria-selected', isCategory ? 'true' : 'false');
           tabMonthly.setAttribute('aria-selected', isMonthly ? 'true' : 'false');
