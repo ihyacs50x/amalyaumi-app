@@ -33,6 +33,8 @@
         --ink-blue-mid: #f5e7b8;
         --ink-red: #b44132;
         --ink-red-soft: #fdf2f0;
+        --flag-red: #dc2626;
+        --flag-red-soft: #fef2f2;
         --ink-soft-blue: #fdfaf0;
         --ink-hover-blue: #fcf6e3;
         --ink-hover-row: #f7faf3;
@@ -463,7 +465,7 @@
 
       .meta-done { color: var(--ink-blue); font-weight: 600; }
       .meta-missed { color: var(--ink-red); font-weight: 600; }
-      .meta-na { color: var(--ink-subtle); font-weight: 500; }
+      .meta-na { color: var(--flag-red); font-weight: 600; }
 
       .progress-note {
         margin: 4px 0 0;
@@ -616,7 +618,7 @@
 
       .legend-done { color: var(--ink-blue); font-weight: 600; }
       .legend-missed { color: var(--ink-red); font-weight: 600; }
-      .legend-na { color: var(--ink-muted); font-weight: 600; }
+      .legend-na { display: inline-flex; align-items: center; color: var(--flag-red); font-weight: 600; }
 
       .sheet {
         overflow: clip;
@@ -1578,7 +1580,7 @@
 
       .summary-stat-done { color: var(--ink-blue); font-weight: 600; }
       .summary-stat-missed { color: var(--ink-red); font-weight: 600; }
-      .summary-stat-na { color: var(--ink-muted); font-weight: 600; }
+      .summary-stat-na { color: var(--flag-red); font-weight: 600; }
 
       .summary-divider {
         margin: 14px 0;
@@ -1658,8 +1660,8 @@
       .modal-choice-row {
         margin-top: 18px;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        grid-template-columns: 1fr;
+        gap: 8px;
       }
 
       .modal-choice-row[hidden] {
@@ -1714,6 +1716,24 @@
       .modal-choice-btn.is-missed.is-selected {
         background-color: var(--ink-red);
         border-color: var(--ink-red);
+        color: #ffffff;
+      }
+
+      .modal-choice-btn.is-na {
+        border: 1.5px solid #f5bcbc;
+        background-color: var(--flag-red-soft);
+        color: var(--flag-red);
+      }
+
+      .modal-choice-btn.is-na:hover,
+      .modal-choice-btn.is-na:focus-visible {
+        background-color: #fee2e2;
+        border-color: var(--flag-red);
+      }
+
+      .modal-choice-btn.is-na.is-selected {
+        background-color: var(--flag-red);
+        border-color: var(--flag-red);
         color: #ffffff;
       }
 
@@ -1969,7 +1989,17 @@
             <div class="legend" aria-label="Keterangan tanda">
               <span class="legend-item"><span class="legend-done" aria-hidden="true">✓</span> Selesai</span>
               <span class="legend-sep" aria-hidden="true">·</span>
-              <span class="legend-item"><span class="legend-missed" aria-hidden="true">×</span> Terlewati</span>
+              <span class="legend-item"><span class="legend-missed" aria-hidden="true">×</span> Tidak dikerjakan</span>
+              <span class="legend-sep" aria-hidden="true">·</span>
+              <span class="legend-item">
+                <span class="legend-na" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 3v14" />
+                    <path d="M4.5 3.5h10l-2.3 3.7 2.3 3.8H4.5z" fill="currentColor" />
+                  </svg>
+                </span>
+                Berhalangan
+              </span>
             </div>
           </div>
 
@@ -2175,7 +2205,14 @@
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5.2 5.2 14.8 14.8M14.8 5.2 5.2 14.8" />
             </svg>
-            <span>Terlewati</span>
+            <span>Tidak dikerjakan</span>
+          </button>
+          <button id="modal-choice-na" type="button" class="modal-choice-btn is-na" aria-pressed="false">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 3v14" />
+              <path d="M4.5 3.5h10l-2.3 3.7 2.3 3.8H4.5z" fill="currentColor" />
+            </svg>
+            <span>Berhalangan</span>
           </button>
         </div>
         <div id="modal-summary-panel" class="modal-summary-panel" hidden>
@@ -2309,8 +2346,8 @@
         var STATUS_LABEL = {
           empty: 'Belum ditandai (–)',
           done: 'Selesai',
-          missed: 'Terlewati',
-          na: '–'
+          missed: 'Tidak dikerjakan',
+          na: 'Berhalangan'
         };
         var CUSTOM_DONE_MESSAGES = [
           { t: 'Amalan yang paling dicintai Allah adalah amalan yang kontinu walaupun sedikit.', s: 'HR. Bukhari no. 6464 & Muslim no. 783' },
@@ -2924,11 +2961,17 @@
             svg.style.color = '#b44132';
             path.setAttribute('d', 'M5.2 5.2 14.8 14.8M14.8 5.2 5.2 14.8');
           } else if (status === 'na') {
-            svg.setAttribute('width', '15');
-            svg.setAttribute('height', '15');
-            svg.setAttribute('stroke-width', '2');
-            svg.style.color = '#637768';
-            path.setAttribute('d', 'M5.5 10h9');
+            svg.setAttribute('width', '16');
+            svg.setAttribute('height', '16');
+            svg.setAttribute('stroke-width', '1.9');
+            svg.style.color = '#dc2626';
+            path.setAttribute('d', 'M4.5 3v14');
+            var flag = document.createElementNS(ns, 'path');
+            flag.setAttribute('d', 'M4.5 3.5h10l-2.3 3.7 2.3 3.8H4.5z');
+            flag.setAttribute('fill', '#dc2626');
+            svg.appendChild(path);
+            svg.appendChild(flag);
+            return svg;
           } else {
             svg.setAttribute('width', '14');
             svg.setAttribute('height', '14');
@@ -3378,6 +3421,7 @@
         var modalChoiceActions = document.getElementById('modal-choice-actions');
         var modalChoiceDoneBtn = document.getElementById('modal-choice-done');
         var modalChoiceMissedBtn = document.getElementById('modal-choice-missed');
+        var modalChoiceNaBtn = document.getElementById('modal-choice-na');
         var modalCloseBtn = document.getElementById('modal-close-btn');
 
         var addModal = document.getElementById('add-activity-modal');
@@ -3455,7 +3499,7 @@
           return { day: days[0], isToday: false };
         }
 
-        function renderStatMeta(container, doneCount, missedCount) {
+        function renderStatMeta(container, doneCount, missedCount, naCount) {
           container.textContent = '';
           var sDone = document.createElement('span');
           sDone.className = 'meta-done';
@@ -3466,10 +3510,21 @@
           sep1.textContent = '·';
           var sMissed = document.createElement('span');
           sMissed.className = 'meta-missed';
-          sMissed.textContent = missedCount + ' terlewati';
+          sMissed.textContent = missedCount + ' tidak dikerjakan';
           container.appendChild(sDone);
           container.appendChild(sep1);
           container.appendChild(sMissed);
+          if (naCount > 0) {
+            var sep2 = document.createElement('span');
+            sep2.className = 'legend-sep';
+            sep2.setAttribute('aria-hidden', 'true');
+            sep2.textContent = '·';
+            var sNa = document.createElement('span');
+            sNa.className = 'meta-na';
+            sNa.textContent = naCount + ' berhalangan';
+            container.appendChild(sep2);
+            container.appendChild(sNa);
+          }
         }
 
         function updateDailyProgressCard(days) {
@@ -3990,10 +4045,13 @@
 
           var isDoneSelected = currentStatus === 'done';
           var isMissedSelected = currentStatus === 'missed';
+          var isNaSelected = currentStatus === 'na';
           modalChoiceDoneBtn.classList.toggle('is-selected', isDoneSelected);
           modalChoiceDoneBtn.setAttribute('aria-pressed', isDoneSelected ? 'true' : 'false');
           modalChoiceMissedBtn.classList.toggle('is-selected', isMissedSelected);
           modalChoiceMissedBtn.setAttribute('aria-pressed', isMissedSelected ? 'true' : 'false');
+          modalChoiceNaBtn.classList.toggle('is-selected', isNaSelected);
+          modalChoiceNaBtn.setAttribute('aria-pressed', isNaSelected ? 'true' : 'false');
 
           modal.hidden = false;
           if (typeof modalChoiceDoneBtn.focus === 'function') {
@@ -4018,6 +4076,9 @@
         });
         modalChoiceMissedBtn.addEventListener('click', function () {
           handleChoiceSelect('missed');
+        });
+        modalChoiceNaBtn.addEventListener('click', function () {
+          handleChoiceSelect('na');
         });
 
         function openSummaryModal(day, triggerEl) {
@@ -4052,10 +4113,21 @@
           sep1.textContent = '·';
           var sMissed = document.createElement('span');
           sMissed.className = 'summary-stat-missed';
-          sMissed.textContent = summary.missedCount + ' Terlewati';
+          sMissed.textContent = summary.missedCount + ' Tidak dikerjakan';
           summaryStats.appendChild(sDone);
           summaryStats.appendChild(sep1);
           summaryStats.appendChild(sMissed);
+          if (summary.naCount > 0) {
+            var sep2 = document.createElement('span');
+            sep2.className = 'legend-sep';
+            sep2.setAttribute('aria-hidden', 'true');
+            sep2.textContent = '·';
+            var sNa = document.createElement('span');
+            sNa.className = 'summary-stat-na';
+            sNa.textContent = summary.naCount + ' Berhalangan';
+            summaryStats.appendChild(sep2);
+            summaryStats.appendChild(sNa);
+          }
 
           if (summary.doneCount > 0) {
             summaryList.className = 'summary-list';
