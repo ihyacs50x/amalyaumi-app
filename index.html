@@ -314,37 +314,19 @@
         color: var(--ink-muted);
       }
 
-      .maghrib-setting {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
+      .maghrib-auto-info {
+        margin: 0;
         font-size: 12.5px;
         font-weight: 500;
         color: var(--ink-muted);
+        white-space: nowrap;
       }
 
-      .maghrib-input {
-        min-height: 32px;
-        padding: 2px 8px;
-        border-radius: 8px;
-        border: 1px solid var(--border-sheet);
-        background-color: var(--paper-sheet);
-        color: var(--ink-heading);
+      .maghrib-time-value {
         font-family: var(--font-mono);
-        font-size: 12.5px;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
-        cursor: pointer;
-        transition: border-color 150ms ease;
-      }
-
-      .maghrib-input:hover {
-        border-color: var(--rule-strong);
-      }
-
-      .maghrib-input:focus-visible {
-        outline: 2px solid var(--ink-blue);
-        outline-offset: 2px;
+        color: var(--ink-heading);
       }
 
       .worship-banner {
@@ -2034,10 +2016,9 @@
           </div>
           <div class="header-meta-row">
             <p id="gregorian-range" class="subtitle"></p>
-            <label class="maghrib-setting" for="maghrib-time-input">
-              <span>Ganti hari Maghrib</span>
-              <input id="maghrib-time-input" type="time" class="maghrib-input" value="18:00" aria-label="Waktu Maghrib untuk pergantian hari Hijriah" />
-            </label>
+            <p id="maghrib-auto-info" class="maghrib-auto-info">
+              Ganti hari Maghrib <strong id="maghrib-time-value" class="maghrib-time-value">18:00</strong> <span id="maghrib-source-label">· sesuai zona waktu</span>
+            </p>
           </div>
           <div id="worship-banner" class="worship-banner" aria-live="polite">
             <span class="worship-icon" aria-hidden="true">
@@ -2491,7 +2472,7 @@
           </li>
           <li class="guide-item">
             <p class="guide-item-title">3. Pergantian Hari Maghrib</p>
-            <p class="guide-item-text">Atur jam Maghrib sesuai wilayah Anda agar tanggal Hijriah dan pengingat berganti tepat waktu. Tabel selalu menampilkan Kemarin, Hari ini, dan Esok.</p>
+            <p class="guide-item-text">Pergantian hari Hijriah dan pengingat menyesuaikan otomatis dengan waktu sholat Maghrib setempat (tidak perlu diatur manual). Izinkan akses lokasi agar jam Maghrib semakin akurat.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item-title">4. Data &amp; Notifikasi</p>
@@ -2509,6 +2490,7 @@
         var STORAGE_KEY = 'catatan-kegiatan-harian-v2';
         var CUSTOM_KEY = 'catatan-kegiatan-harian-custom-v1';
         var MAGHRIB_KEY = 'catatan-kegiatan-harian-maghrib-v1';
+        var COORDS_KEY = 'catatan-kegiatan-harian-coords-v1';
         var DEFAULT_MAGHRIB_TIME = '18:00';
         var RING_CIRCUMFERENCE = 2 * Math.PI * 30;
         var STATUS_LABEL = {
@@ -2942,19 +2924,114 @@
           return { hour: hh, minute: mm, value: m[1] + ':' + m[2] };
         }
 
-        function loadMaghribTime() {
+        var TIMEZONE_COORDS = {
+          'Asia/Jakarta': { lat: -6.2088, lon: 106.8456 },
+          'Asia/Pontianak': { lat: -0.0263, lon: 109.3425 },
+          'Asia/Makassar': { lat: -3.3194, lon: 114.5908 },
+          'Asia/Ujung_Pandang': { lat: -5.1477, lon: 119.4327 },
+          'Asia/Jayapura': { lat: -2.5337, lon: 140.7181 },
+          'Asia/Kuala_Lumpur': { lat: 3.1390, lon: 101.6869 },
+          'Asia/Kuching': { lat: 1.5533, lon: 110.3592 },
+          'Asia/Singapore': { lat: 1.3521, lon: 103.8198 },
+          'Asia/Brunei': { lat: 4.9031, lon: 114.9398 },
+          'Asia/Riyadh': { lat: 24.7136, lon: 46.6753 },
+          'Asia/Dubai': { lat: 25.2048, lon: 55.2708 },
+          'Asia/Cairo': { lat: 30.0444, lon: 31.2357 },
+          'Europe/London': { lat: 51.5072, lon: -0.1276 }
+        };
+
+        function loadCachedCoords() {
           try {
-            var saved = window.localStorage.getItem(MAGHRIB_KEY);
-            return parseMaghribTime(saved).value;
-          } catch (_err) {
+            var raw = window.localStorage.getItem(COORDS_KEY);
+            if (!raw) return null;
+            var obj = JSON.parse(raw);
+            if (obj && typeof obj.lat === 'number' && typeof obj.lon === 'number' && isFinite(obj.lat) && isFinite(obj.lon)) {
+              if (obj.lat >= -66 && obj.lat <= 66 && obj.lon >= -180 && obj.lon <= 180) {
+                return { lat: obj.lat, lon: obj.lon, updatedAt: Number(obj.updatedAt || 0), source: 'gps' };
+              }
+            }
+          } catch (_err) {}
+          return null;
+        }
+
+        function saveCachedCoords(lat, lon) {
+          try {
+            window.localStorage.setItem(COORDS_KEY, JSON.stringify({
+              lat: Number(lat),
+              lon: Number(lon),
+              updatedAt: Date.now()
+            }));
+          } catch (_err) {}
+        }
+
+        function getTimezoneFallbackCoords(referenceDate) {
+          var dt = referenceDate || new Date();
+          var tzOffsetHours = -dt.getTimezoneOffset() / 60;
+          try {
+            var tzName = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            if (tzName && TIMEZONE_COORDS[tzName]) {
+              return { lat: TIMEZONE_COORDS[tzName].lat, lon: TIMEZONE_COORDS[tzName].lon, source: 'tz' };
+            }
+          } catch (_err) {}
+          if (tzOffsetHours === 7) return { lat: -6.2088, lon: 106.8456, source: 'tz' };
+          if (tzOffsetHours === 8) return { lat: -3.3194, lon: 114.5908, source: 'tz' };
+          if (tzOffsetHours === 9) return { lat: -2.5337, lon: 140.7181, source: 'tz' };
+          return { lat: 0, lon: Math.max(-180, Math.min(180, tzOffsetHours * 15)), source: 'tz' };
+        }
+
+        function computeLocalMaghrib(coords, referenceDate) {
+          var now = referenceDate || new Date();
+          var year = now.getFullYear();
+          var startOfYear = new Date(year, 0, 0);
+          var dayOfYear = Math.floor((new Date(year, now.getMonth(), now.getDate()) - startOfYear) / 86400000);
+          var tzOffsetHours = -now.getTimezoneOffset() / 60;
+          var deg2rad = Math.PI / 180;
+          var rad2deg = 180 / Math.PI;
+          var gamma = (2 * Math.PI / 365) * (dayOfYear - 1);
+          var eqTime = 229.18 * (
+            0.000075 +
+            0.001868 * Math.cos(gamma) -
+            0.032077 * Math.sin(gamma) -
+            0.014615 * Math.cos(2 * gamma) -
+            0.040849 * Math.sin(2 * gamma)
+          );
+          var decl = (
+            0.006918 -
+            0.399912 * Math.cos(gamma) +
+            0.070257 * Math.sin(gamma) -
+            0.006758 * Math.cos(2 * gamma) +
+            0.000907 * Math.sin(2 * gamma) -
+            0.002697 * Math.cos(3 * gamma) +
+            0.00148 * Math.sin(3 * gamma)
+          );
+          var latRad = coords.lat * deg2rad;
+          var cosHa = (Math.cos(90.833 * deg2rad) / (Math.cos(latRad) * Math.cos(decl))) - Math.tan(latRad) * Math.tan(decl);
+          if (!isFinite(cosHa) || cosHa <= -1 || cosHa >= 1) {
             return DEFAULT_MAGHRIB_TIME;
           }
+          var haDeg = Math.acos(cosHa) * rad2deg;
+          var solarNoonMin = 720 - 4 * coords.lon - eqTime + tzOffsetHours * 60;
+          var sunsetMin = solarNoonMin + 4 * haDeg + 2; // +2 menit ihtiyath
+          var rounded = Math.round(sunsetMin) % 1440;
+          if (rounded < 0) rounded += 1440;
+          return pad2(Math.floor(rounded / 60)) + ':' + pad2(rounded % 60);
         }
 
         function saveMaghribTime(val) {
           try {
             window.localStorage.setItem(MAGHRIB_KEY, parseMaghribTime(val).value);
           } catch (_err) {}
+        }
+
+        function resolveAutoMaghrib(referenceDate) {
+          var now = referenceDate || new Date();
+          var cached = loadCachedCoords();
+          var coords = cached || getTimezoneFallbackCoords(now);
+          return {
+            time: computeLocalMaghrib(coords, now),
+            source: coords.source,
+            coords: coords
+          };
         }
 
         function getLocalTodayIso(maghribValue, referenceDate) {
@@ -3169,7 +3246,11 @@
           return svg;
         }
 
-        var maghribTime = loadMaghribTime();
+        var autoMaghrib = resolveAutoMaghrib(new Date());
+        var maghribTime = autoMaghrib.time;
+        var maghribSource = autoMaghrib.source;
+        saveMaghribTime(maghribTime);
+        var lastMaghribCalcDate = new Date().toDateString();
         var todayIso = getLocalTodayIso(maghribTime);
         var initial = findHijriPeriod(todayIso);
         var state = {
@@ -3180,7 +3261,8 @@
           customActivities: loadCustomActivities()
         };
 
-        var maghribInput = document.getElementById('maghrib-time-input');
+        var maghribTimeValueEl = document.getElementById('maghrib-time-value');
+        var maghribSourceLabelEl = document.getElementById('maghrib-source-label');
         var pageTitle = document.getElementById('page-title');
         var rangeEl = document.getElementById('gregorian-range');
         var appHeader = document.getElementById('app-header');
@@ -3210,9 +3292,17 @@
 
         var notifEnabled = loadNotifEnabled();
 
-        if (maghribInput) {
-          maghribInput.value = maghribTime;
+        function renderMaghribReadout() {
+          if (maghribTimeValueEl) {
+            maghribTimeValueEl.textContent = maghribTime;
+          }
+          if (maghribSourceLabelEl) {
+            maghribSourceLabelEl.textContent = maghribSource === 'gps'
+              ? '· sesuai lokasi'
+              : '· sesuai zona waktu';
+          }
         }
+        renderMaghribReadout();
 
         function normalizeMinutes(m) {
           var v = m % 1440;
@@ -4936,6 +5026,48 @@
           syncStickyHeaderOffset();
         }
 
+        function refreshAutoMaghrib(forceRender) {
+          var now = new Date();
+          var resolved = resolveAutoMaghrib(now);
+          var changed = resolved.time !== maghribTime || resolved.source !== maghribSource;
+          maghribTime = resolved.time;
+          maghribSource = resolved.source;
+          lastMaghribCalcDate = now.toDateString();
+          renderMaghribReadout();
+          if (changed) {
+            saveMaghribTime(maghribTime);
+            syncNotifConfigToSw();
+          }
+          syncHijriDay(forceRender || changed);
+        }
+
+        function requestLocalMaghribCoords() {
+          if (typeof navigator === 'undefined' || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+            return;
+          }
+          var cached = loadCachedCoords();
+          var sixHoursMs = 6 * 60 * 60 * 1000;
+          if (cached && cached.updatedAt > 0 && Date.now() - cached.updatedAt < sixHoursMs) {
+            return;
+          }
+          try {
+            navigator.geolocation.getCurrentPosition(
+              function (pos) {
+                if (!pos || !pos.coords) return;
+                var lat = pos.coords.latitude;
+                var lon = pos.coords.longitude;
+                if (typeof lat !== 'number' || typeof lon !== 'number' || !isFinite(lat) || !isFinite(lon)) return;
+                saveCachedCoords(lat, lon);
+                refreshAutoMaghrib(false);
+              },
+              function () {
+                // Tetap gunakan estimasi zona waktu setempat secara diam-diam
+              },
+              { enableHighAccuracy: false, timeout: 8000, maximumAge: sixHoursMs }
+            );
+          } catch (_err) {}
+        }
+
         function syncHijriDay(forceRender) {
           var prevIso = todayIso;
           var prevPeriod = findHijriPeriod(prevIso);
@@ -4955,30 +5087,33 @@
           }
         }
 
-        if (maghribInput) {
-          maghribInput.addEventListener('change', function () {
-            maghribTime = parseMaghribTime(maghribInput.value).value;
-            maghribInput.value = maghribTime;
-            saveMaghribTime(maghribTime);
-            syncNotifConfigToSw();
-            syncHijriDay(true);
-          });
-        }
-
         document.addEventListener('visibilitychange', function () {
           if (!document.hidden) {
-            syncHijriDay(false);
+            if (new Date().toDateString() !== lastMaghribCalcDate) {
+              refreshAutoMaghrib(false);
+            } else {
+              syncHijriDay(false);
+            }
+            requestLocalMaghribCoords();
             showLocalWorshipNotification(false);
           }
         });
         window.addEventListener('focus', function () {
-          syncHijriDay(false);
+          if (new Date().toDateString() !== lastMaghribCalcDate) {
+            refreshAutoMaghrib(false);
+          } else {
+            syncHijriDay(false);
+          }
           showLocalWorshipNotification(false);
         });
         window.addEventListener('resize', syncStickyHeaderOffset);
         if (typeof window.setInterval === 'function') {
           window.setInterval(function () {
-            syncHijriDay(false);
+            if (new Date().toDateString() !== lastMaghribCalcDate) {
+              refreshAutoMaghrib(false);
+            } else {
+              syncHijriDay(false);
+            }
             showLocalWorshipNotification(false);
           }, 30000);
         }
@@ -4989,6 +5124,7 @@
           registerPeriodicReminder();
         }
         render();
+        requestLocalMaghribCoords();
       })();
     </script>
     <script>
