@@ -1974,6 +1974,7 @@
         }
       }
 
+      html.is-intro-active,
       body.is-intro-active {
         overflow: hidden;
       }
@@ -1981,7 +1982,7 @@
       .intro-overlay {
         position: fixed;
         inset: 0;
-        z-index: 120;
+        z-index: 9999;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -2260,10 +2261,11 @@
     <script>
       (function () {
         try {
-          if (window.localStorage.getItem('catatan-kegiatan-harian-intro-seen-v1') !== '1') {
+          if (window.localStorage.getItem('catatan-kegiatan-harian-intro-seen-v2') !== '1') {
             var ov = document.getElementById('intro-overlay');
             if (ov) {
               ov.hidden = false;
+              document.documentElement.classList.add('is-intro-active');
               document.body.classList.add('is-intro-active');
             }
           }
@@ -3557,9 +3559,12 @@
 
         function loadNotifEnabled() {
           try {
-            return window.localStorage.getItem(NOTIF_PREF_KEY) === '1';
+            var saved = window.localStorage.getItem(NOTIF_PREF_KEY);
+            if (saved === '0') return false;
+            if (saved === '1') return true;
+            return typeof window.Notification !== 'undefined' && window.Notification.permission === 'granted';
           } catch (_err) {
-            return false;
+            return typeof window.Notification !== 'undefined' && window.Notification.permission === 'granted';
           }
         }
 
@@ -3626,6 +3631,7 @@
           var isNoFastDay = isIdulFitri || isIdulAdha || isTasyrik;
 
           var primary = 'Istirahat & Dzikir';
+          var windowId = 'rest';
           var extras = [];
           function addExtra(text) {
             if (text && extras.indexOf(text) === -1 && primary.indexOf(text) === -1) {
@@ -3633,42 +3639,62 @@
             }
           }
 
-          // 1. Daily worship window (shifted relative to user Maghrib time)
+          // 1. Daily worship windows covering all 24 amalan (shifted relative to local Maghrib)
           if (isInMinuteRange(nowMins, maghribMins, maghribMins + 69)) {
+            windowId = 'maghrib';
             primary = "Sholat Maghrib, Ba'diyah & Tilawah Al-Qur'an";
           } else if (isInMinuteRange(nowMins, maghribMins + 70, 1289 + shift)) {
+            windowId = 'isya';
             primary = "Sholat Isya & Ba'diyah";
             if (isRamadhan) addExtra('Sholat Tarawih');
             else addExtra('Persiapan Tidur Malam Lebih Awal & Wudhu Sebelum Tidur');
+            addExtra('Kajian malam / ilmu agama');
           } else if (isInMinuteRange(nowMins, 1290 + shift, 59 + shift)) {
+            windowId = 'sleep';
             primary = 'Wudhu Sebelum Tidur & Tidur Malam Lebih Awal';
             if (isRamadhan) addExtra('Sholat Tarawih / Witir');
             else addExtra('Witir bila khawatir tak terbangun');
           } else if (isInMinuteRange(nowMins, 60 + shift, 269 + shift)) {
+            windowId = 'tahajud';
             primary = 'Tahajud, Witir & Istighfar';
             if (isRamadhan && isInMinuteRange(nowMins, 180 + shift, 269 + shift)) {
               addExtra('Waktu Sahur');
             }
           } else if (isInMinuteRange(nowMins, 270 + shift, 344 + shift)) {
+            windowId = 'subuh';
             primary = 'Shalat Fajar, Shalat Subuh & Dzikir Pagi';
           } else if (isInMinuteRange(nowMins, 345 + shift, 359 + shift)) {
+            windowId = 'syuruq';
             primary = 'Waktu Syuruq & Dzikir Pagi';
           } else if (isInMinuteRange(nowMins, 360 + shift, 719 + shift)) {
+            windowId = 'dluha';
             primary = 'Sholat Dluha & Shodaqoh Pagi';
+            if (hDayName === 'Ahad' || hDayName === 'Sabtu') {
+              addExtra('Kajian pagi');
+            }
+          } else if (isInMinuteRange(nowMins, 780 + shift, 870 + shift)) {
+            windowId = 'qailulah';
+            primary = 'Qailulah (Tidur Siang Sejenak)';
+            addExtra(hDayName === 'Jumat' ? 'Sholat Jumat' : "Sholat Zuhr & Qobliyah + Ba'diyah (Zuhr)");
           } else if (isInMinuteRange(nowMins, 720 + shift, 899 + shift)) {
+            windowId = 'zuhr';
             if (hDayName === 'Jumat') {
               primary = 'Sholat Jumat';
             } else {
               primary = "Sholat Zuhr & Qobliyah + Ba'diyah (Zuhr)";
             }
-            if (isInMinuteRange(nowMins, 780 + shift, 870 + shift)) {
-              addExtra('Qailulah');
-            }
-          } else if (isInMinuteRange(nowMins, 900 + shift, 989 + shift)) {
+          } else if (isInMinuteRange(nowMins, 960 + shift, 989 + shift)) {
+            windowId = 'riyadhoh';
+            primary = 'Riyadhoh (Olahraga Sore)';
+            addExtra('Sholat Asar');
+          } else if (isInMinuteRange(nowMins, 900 + shift, 959 + shift)) {
+            windowId = 'asar';
             primary = 'Sholat Asar';
             addExtra('Riyadhoh');
           } else {
+            windowId = 'petang';
             primary = 'Dzikir Petang';
+            addExtra('Kajian sore');
             if (hDayName === 'Jumat') {
               addExtra('Perbanyak doa waktu mustajab Jumat');
             }
@@ -3720,7 +3746,7 @@
           }
 
           return {
-            windowKey: hijriIso + ':' + primary,
+            windowKey: hijriIso + ':' + windowId,
             timeLabel: timeLabel,
             hijriLabel: hDayName + ', ' + hDate + ' ' + hDay.hijriMonth,
             primary: primary,
@@ -5121,13 +5147,14 @@
           cornerTh.className = 'sticky-col';
           var axisWrap = document.createElement('div');
           axisWrap.className = 'axis-labels';
+          var currentTodayDay = visibleDays[1];
           var l1 = document.createElement('span');
-          l1.textContent = 'Masehi';
+          l1.textContent = 'Masehi (' + currentTodayDay.gregorianMonthFull + ')';
           var l2 = document.createElement('span');
           l2.textContent = 'Hari';
           var l3 = document.createElement('span');
           l3.className = 'axis-hijri';
-          l3.textContent = 'Hijriah';
+          l3.textContent = 'Hijriah (' + currentTodayDay.hijriMonth + ')';
           axisWrap.appendChild(l1);
           axisWrap.appendChild(l2);
           axisWrap.appendChild(l3);
@@ -5401,19 +5428,30 @@
         syncNotifConfigToSw();
         if (notifEnabled && typeof window.Notification !== 'undefined' && window.Notification.permission === 'granted') {
           registerPeriodicReminder();
+          showLocalWorshipNotification(false);
         }
         render();
 
-        var INTRO_SEEN_KEY = 'catatan-kegiatan-harian-intro-seen-v1';
+        var INTRO_SEEN_KEY = 'catatan-kegiatan-harian-intro-seen-v2';
         var introOverlay = document.getElementById('intro-overlay');
         var introTimer = null;
         var introExitTimer = null;
         var introExiting = false;
 
+        function markIntroSeen() {
+          try {
+            window.localStorage.setItem(INTRO_SEEN_KEY, '1');
+          } catch (_err) {}
+        }
+
         function finishIntroAndStartGeo() {
+          markIntroSeen();
           if (introOverlay) {
             introOverlay.hidden = true;
             introOverlay.classList.remove('is-exiting');
+          }
+          if (document.documentElement && document.documentElement.classList) {
+            document.documentElement.classList.remove('is-intro-active');
           }
           if (document.body && document.body.classList) {
             document.body.classList.remove('is-intro-active');
@@ -5431,6 +5469,7 @@
         function dismissIntroOverlay() {
           if (!introOverlay || introOverlay.hidden || introExiting) return;
           introExiting = true;
+          markIntroSeen();
           if (introTimer) {
             window.clearTimeout(introTimer);
             introTimer = null;
@@ -5446,20 +5485,27 @@
           introExitTimer = window.setTimeout(finishIntroAndStartGeo, prefersReduced ? 120 : 1100);
         }
 
+        function startIntroAutoTimer() {
+          if (introTimer || introExiting || !introOverlay || introOverlay.hidden) return;
+          introTimer = window.setTimeout(dismissIntroOverlay, 6600);
+        }
+
         var shouldShowIntro = introOverlay && !introOverlay.hidden;
         if (shouldShowIntro) {
-          try {
-            window.localStorage.setItem(INTRO_SEEN_KEY, '1');
-          } catch (_err) {}
           introOverlay.addEventListener('click', dismissIntroOverlay);
           document.addEventListener('keydown', onIntroKeydown);
-          introTimer = window.setTimeout(dismissIntroOverlay, 6600);
+          if (!document.hidden) {
+            startIntroAutoTimer();
+          } else {
+            document.addEventListener('visibilitychange', function onVisIntro() {
+              if (!document.hidden) {
+                document.removeEventListener('visibilitychange', onVisIntro);
+                startIntroAutoTimer();
+              }
+            });
+          }
         } else {
-          try {
-            if (introOverlay && window.localStorage.getItem(INTRO_SEEN_KEY) !== '1') {
-              window.localStorage.setItem(INTRO_SEEN_KEY, '1');
-            }
-          } catch (_err) {}
+          markIntroSeen();
           requestLocalMaghribCoords();
         }
       })();

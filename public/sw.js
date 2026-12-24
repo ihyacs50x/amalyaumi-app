@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amalyaumi-app-v3';
+const CACHE_NAME = 'amalyaumi-app-v4';
 const CONFIG_CACHE = 'amalyaumi-config-v1';
 const CONFIG_KEY = '/amalyaumi-app/__notif_config__';
 const APP_URL = '/amalyaumi-app/';
@@ -156,6 +156,7 @@ function getCurrentWorshipContext(maghribValue, referenceDate) {
     primary = "Sholat Isya & Ba'diyah";
     if (isRamadhan) addExtra('Sholat Tarawih');
     else addExtra('Persiapan Tidur Malam Lebih Awal & Wudhu Sebelum Tidur');
+    addExtra('Kajian malam / ilmu agama');
   } else if (isInMinuteRange(nowMins, 1290 + shift, 59 + shift)) {
     windowId = 'sleep';
     primary = 'Wudhu Sebelum Tidur & Tidur Malam Lebih Awal';
@@ -176,6 +177,13 @@ function getCurrentWorshipContext(maghribValue, referenceDate) {
   } else if (isInMinuteRange(nowMins, 360 + shift, 719 + shift)) {
     windowId = 'dluha';
     primary = 'Sholat Dluha & Shodaqoh Pagi';
+    if (hDayName === 'Ahad' || hDayName === 'Sabtu') {
+      addExtra('Kajian pagi');
+    }
+  } else if (isInMinuteRange(nowMins, 780 + shift, 870 + shift)) {
+    windowId = 'qailulah';
+    primary = 'Qailulah (Tidur Siang Sejenak)';
+    addExtra(hDayName === 'Jumat' ? 'Sholat Jumat' : "Sholat Zuhr & Qobliyah + Ba'diyah (Zuhr)");
   } else if (isInMinuteRange(nowMins, 720 + shift, 899 + shift)) {
     windowId = 'zuhr';
     if (hDayName === 'Jumat') {
@@ -183,14 +191,18 @@ function getCurrentWorshipContext(maghribValue, referenceDate) {
     } else {
       primary = "Sholat Zuhr & Qobliyah + Ba'diyah (Zuhr)";
     }
-    if (isInMinuteRange(nowMins, 780 + shift, 870 + shift)) addExtra('Qailulah');
-  } else if (isInMinuteRange(nowMins, 900 + shift, 989 + shift)) {
+  } else if (isInMinuteRange(nowMins, 960 + shift, 989 + shift)) {
+    windowId = 'riyadhoh';
+    primary = 'Riyadhoh (Olahraga Sore)';
+    addExtra('Sholat Asar');
+  } else if (isInMinuteRange(nowMins, 900 + shift, 959 + shift)) {
     windowId = 'asar';
     primary = 'Sholat Asar';
     addExtra('Riyadhoh');
   } else {
     windowId = 'petang';
     primary = 'Dzikir Petang';
+    addExtra('Kajian sore');
     if (hDayName === 'Jumat') addExtra('Perbanyak doa waktu mustajab Jumat');
   }
 
