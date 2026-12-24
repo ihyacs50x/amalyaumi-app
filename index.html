@@ -103,6 +103,7 @@
 
       .header.is-compact-controls .header-period-title,
       .header.is-compact-controls .header-meta-row,
+      .header.is-compact-controls .guide-btn,
       .header.is-contact-mode .worship-banner {
         display: none;
       }
@@ -112,7 +113,7 @@
         flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 8px;
       }
 
       .header.is-compact-controls .controls {
@@ -123,29 +124,37 @@
         margin: 0;
         min-width: 0;
         font-family: var(--font-display);
-        font-size: clamp(1.2rem, 3.2vw, 1.65rem);
+        font-size: clamp(1.12rem, 3.2vw, 1.65rem);
         font-weight: 600;
         line-height: 1.2;
         letter-spacing: -0.015em;
         font-variant-numeric: tabular-nums;
         color: var(--ink-heading);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
-      .exit-btn {
+      .header-actions {
         margin-left: auto;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
         gap: 6px;
         flex-shrink: 0;
+      }
+
+      .guide-btn,
+      .exit-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        flex-shrink: 0;
         min-height: 40px;
-        padding: 6px 12px;
+        padding: 6px 10px;
         border-radius: 11px;
-        border: 1px solid var(--border-sheet);
-        background-color: var(--paper-sheet);
-        color: var(--ink-subtle);
         font-family: var(--font-sans);
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 600;
         line-height: 1;
         white-space: nowrap;
@@ -153,10 +162,41 @@
         transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
       }
 
+      .guide-btn {
+        border: 1px solid #c5dfd0;
+        background-color: var(--ink-blue-soft);
+        color: var(--ink-heading);
+      }
+
+      .guide-btn:hover {
+        background-color: #dfefe4;
+        border-color: var(--ink-blue);
+        color: var(--ink-blue);
+      }
+
+      .guide-btn:focus-visible {
+        outline: 2px solid var(--ink-blue);
+        outline-offset: 2px;
+      }
+
+      .exit-btn {
+        border: 1px solid var(--border-sheet);
+        background-color: var(--paper-sheet);
+        color: var(--ink-subtle);
+      }
+
       @media (min-width: 640px) {
+        .controls {
+          gap: 12px;
+        }
+        .header-actions {
+          gap: 8px;
+        }
+        .guide-btn,
         .exit-btn {
           min-height: 42px;
           padding: 8px 14px;
+          gap: 6px;
           font-size: 13.5px;
           border-radius: 12px;
         }
@@ -173,8 +213,67 @@
         outline-offset: 2px;
       }
 
+      .guide-btn:active,
       .exit-btn:active {
         transform: scale(0.97);
+      }
+
+      .modal-card.is-scrollable {
+        max-height: 86vh;
+        overflow-y: auto;
+      }
+
+      .guide-list {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .guide-item {
+        padding: 12px 0;
+        border-top: 1px solid var(--rule-light);
+      }
+
+      .guide-item:first-child {
+        padding-top: 10px;
+      }
+
+      .guide-item-title {
+        margin: 0 0 4px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink-heading);
+      }
+
+      .guide-item-text {
+        margin: 0;
+        font-size: 13.25px;
+        line-height: 1.5;
+        color: var(--ink-body);
+      }
+
+      .guide-symbol-list {
+        margin: 6px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 14px;
+        row-gap: 6px;
+        font-size: 13px;
+        color: var(--ink-body);
+      }
+
+      .guide-symbol-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .guide-sym-empty {
+        color: #94a096;
+        font-weight: 700;
       }
 
       .exit-advice-box {
@@ -1915,14 +2014,23 @@
         <header id="app-header" class="header">
           <div class="controls">
             <h1 id="page-title" class="header-period-title">Catatan Kegiatan Harian</h1>
-            <button id="exit-app-btn" type="button" class="exit-btn" aria-label="Keluar dari aplikasi">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                <polyline points="16 17 21 12 16 7"></polyline>
-                <line x1="21" y1="12" x2="9" y2="12"></line>
-              </svg>
-              <span>Keluar</span>
-            </button>
+            <div class="header-actions">
+              <button id="guide-btn" type="button" class="guide-btn" aria-label="Panduan pengguna">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span>Panduan</span>
+              </button>
+              <button id="exit-app-btn" type="button" class="exit-btn" aria-label="Keluar dari aplikasi">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16 17 21 12 16 7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Keluar</span>
+              </button>
+            </div>
           </div>
           <div class="header-meta-row">
             <p id="gregorian-range" class="subtitle"></p>
@@ -2332,6 +2440,66 @@
         </div>
         <div id="exit-done-actions" class="modal-footer" hidden>
           <button id="exit-return-btn" type="button" class="modal-close-btn">Kembali ke Catatan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: User Guide (4 concise points) -->
+    <div
+      id="guide-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="guide-modal-title"
+      hidden
+    >
+      <div class="modal-card is-scrollable">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-header">
+          <span class="modal-icon is-done" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </span>
+          <div>
+            <p class="modal-kicker is-done">Cara Menggunakan</p>
+            <h2 id="guide-modal-title" class="modal-title">Panduan Pengguna</h2>
+          </div>
+        </div>
+        <ol class="guide-list">
+          <li class="guide-item">
+            <p class="guide-item-title">1. Cara Isi</p>
+            <p class="guide-item-text">Ketuk kotak tanggal pada tabel untuk memilih status sambil membaca keutamaan ibadah. Anda juga dapat menambah atau menghapus ibadah kustom.</p>
+          </li>
+          <li class="guide-item">
+            <p class="guide-item-title">2. Simbol</p>
+            <ul class="guide-symbol-list">
+              <li class="guide-symbol-item"><span class="legend-done" aria-hidden="true">✓</span> Selesai</li>
+              <li class="guide-symbol-item"><span class="legend-missed" aria-hidden="true">×</span> Tidak dikerjakan</li>
+              <li class="guide-symbol-item">
+                <span class="legend-na" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 3v14" />
+                    <path d="M4.5 3.5h10l-2.3 3.7 2.3 3.8H4.5z" fill="currentColor" />
+                  </svg>
+                </span>
+                Berhalangan (tidak membebani target wajib)
+              </li>
+              <li class="guide-symbol-item"><span class="guide-sym-empty" aria-hidden="true">–</span> Belum ditandai</li>
+            </ul>
+          </li>
+          <li class="guide-item">
+            <p class="guide-item-title">3. Pergantian Hari Maghrib</p>
+            <p class="guide-item-text">Atur jam Maghrib sesuai wilayah Anda agar tanggal Hijriah dan pengingat berganti tepat waktu. Tabel selalu menampilkan Kemarin, Hari ini, dan Esok.</p>
+          </li>
+          <li class="guide-item">
+            <p class="guide-item-title">4. Data &amp; Notifikasi</p>
+            <p class="guide-item-text">Catatan tersimpan otomatis di perangkat ini tanpa akun. Aktifkan tombol notifikasi pada kotak waktu ibadah untuk pengingat berkala (optimal di Android Chrome/Edge yang terpasang ke layar utama).</p>
+          </li>
+        </ol>
+        <div class="modal-footer">
+          <button id="guide-close-btn" type="button" class="modal-close-btn">Tutup</button>
         </div>
       </div>
     </div>
@@ -3436,6 +3604,11 @@
         var deleteCancelBtn = document.getElementById('delete-cancel-btn');
         var deleteConfirmBtn = document.getElementById('delete-confirm-btn');
 
+        var guideBtn = document.getElementById('guide-btn');
+        var guideModal = document.getElementById('guide-modal');
+        var guideCloseBtn = document.getElementById('guide-close-btn');
+        var guideTriggerEl = null;
+
         var exitAppBtn = document.getElementById('exit-app-btn');
         var exitModal = document.getElementById('exit-modal');
         var exitModalTitle = document.getElementById('exit-modal-title');
@@ -4325,10 +4498,42 @@
           });
         }
 
+        function openGuideModal(triggerEl) {
+          if (!guideModal) return;
+          guideTriggerEl = triggerEl || guideBtn || null;
+          guideModal.hidden = false;
+          if (guideCloseBtn && typeof guideCloseBtn.focus === 'function') {
+            guideCloseBtn.focus();
+          }
+        }
+
+        function closeGuideModal() {
+          if (!guideModal || guideModal.hidden) return;
+          guideModal.hidden = true;
+          if (guideTriggerEl && typeof guideTriggerEl.focus === 'function') {
+            guideTriggerEl.focus();
+          }
+          guideTriggerEl = null;
+        }
+
+        if (guideBtn) {
+          guideBtn.addEventListener('click', function () {
+            openGuideModal(guideBtn);
+          });
+        }
+        if (guideCloseBtn) guideCloseBtn.addEventListener('click', closeGuideModal);
+        if (guideModal) {
+          guideModal.addEventListener('click', function (e) {
+            if (e.target === guideModal) closeGuideModal();
+          });
+        }
+
         document.addEventListener('keydown', function (e) {
           if (e.key !== 'Escape') return;
           if (exitModal && !exitModal.hidden) {
             closeExitModal();
+          } else if (guideModal && !guideModal.hidden) {
+            closeGuideModal();
           } else if (!deleteModal.hidden) {
             closeDeleteModal();
           } else if (!addModal.hidden) {
