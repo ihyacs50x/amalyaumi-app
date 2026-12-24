@@ -104,7 +104,8 @@
       .header.is-compact-controls .header-period-title,
       .header.is-compact-controls .header-meta-row,
       .header.is-compact-controls .guide-btn,
-      .header.is-contact-mode .worship-banner {
+      .header.is-contact-mode .worship-banner,
+      .header.is-hide-banner .worship-banner {
         display: none;
       }
 
@@ -1127,12 +1128,23 @@
       }
 
       .rubric-col-cat {
-        width: 40%;
+        width: 42%;
         font-weight: 700;
       }
 
+      .rubric-cat-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .rubric-cat-text {
+        min-width: 0;
+        line-height: 1.35;
+      }
+
       .rubric-col-desc {
-        width: 60%;
+        width: 58%;
         color: var(--ink-subtle);
       }
 
@@ -2719,16 +2731,60 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="rubric-col-cat predicate-text is-mumtaz">Mumtaz (Istimewa / Sabiqun bil Khairat)</td>
+                    <td class="rubric-col-cat predicate-text is-mumtaz">
+                      <div class="rubric-cat-wrap">
+                        <span class="predicate-emblem is-mumtaz" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.8 14.6 6l4.1-.3.8 4 3.2 2.3-2.1 3.5.8 4-4 .9L14.5 23 12 20.5 9.5 23l-2.9-2.6-4-.9.8-4L1.3 12l3.2-2.3.8-4 4.1.3L12 2.8Z" stroke-width="1.8"></path>
+                            <path d="m8.8 12.2 2.2 2.2 4.3-4.6"></path>
+                          </svg>
+                        </span>
+                        <span class="rubric-cat-text">Mumtaz (Istimewa / Sabiqun bil Khairat)</span>
+                      </div>
+                    </td>
                     <td class="rubric-col-desc">Seluruh sholat wajib terpenuhi, mayoritas amalan sunnah harian rutin dikerjakan, dan aktif menjaga amalan berkala.</td>
                   </tr>
                   <tr>
-                    <td class="rubric-col-cat predicate-text is-jayyid">Jayyid (Baik / Muqtashid)</td>
+                    <td class="rubric-col-cat predicate-text is-jayyid">
+                      <div class="rubric-cat-wrap">
+                        <span class="predicate-emblem is-jayyid" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3 5 6v5.2c0 4.6 3 8.3 7 9.8 4-1.5 7-5.2 7-9.8V6l-7-3Z"></path>
+                            <path d="m9 12 2.1 2.1 4-4.2"></path>
+                          </svg>
+                        </span>
+                        <span class="rubric-cat-text">Jayyid (Baik / Muqtashid)</span>
+                      </div>
+                    </td>
                     <td class="rubric-col-desc">Ibadah wajib terjaga dengan baik dan beberapa amalan sunnah utama sudah mulai rutin dijalankan.</td>
                   </tr>
                   <tr>
-                    <td class="rubric-col-cat predicate-text is-muhasabah">Perlu Muhasabah (Tingkatkan Lagi)</td>
+                    <td class="rubric-col-cat predicate-text is-muhasabah">
+                      <div class="rubric-cat-wrap">
+                        <span class="predicate-emblem is-muhasabah" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8.5"></circle>
+                            <path d="M12 8v4.5M12 16h.01"></path>
+                          </svg>
+                        </span>
+                        <span class="rubric-cat-text">Perlu Muhasabah (Tingkatkan Lagi)</span>
+                      </div>
+                    </td>
                     <td class="rubric-col-desc">Masih banyak amalan harian maupun wajib yang terlewat; perlu penataan jadwal tidur dan manajemen waktu.</td>
+                  </tr>
+                  <tr>
+                    <td class="rubric-col-cat predicate-text is-process">
+                      <div class="rubric-cat-wrap">
+                        <span class="predicate-emblem is-process" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8.5"></circle>
+                            <path d="M12 7.5V12l3 1.8"></path>
+                          </svg>
+                        </span>
+                        <span class="rubric-cat-text">On Process (Sedang Berlangsung)</span>
+                      </div>
+                    </td>
+                    <td class="rubric-col-desc">Hari atau pekan masih berjalan; predikat akhir ditetapkan otomatis setelah berganti hari.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2736,7 +2792,7 @@
           </div>
         </section>
 
-        <!-- Tab 3: Ringkasan — Perolehan Bulanan, Mingguan & Harian -->
+        <!-- Tab 3: Predikat — Perolehan Bulanan, Mingguan & Harian -->
         <section id="view-monthly" class="view-panel" role="tabpanel" aria-labelledby="tab-monthly" hidden>
           <div class="monthly-list-card">
             <div class="monthly-list-header">
@@ -2852,7 +2908,7 @@
               <rect x="15" y="4" width="3" height="13" rx="1"></rect>
             </svg>
           </span>
-          <span>Ringkasan</span>
+          <span>Predikat</span>
         </button>
         <button id="tab-contact" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="view-contact">
           <span class="nav-icon-pill" aria-hidden="true">
@@ -5281,7 +5337,7 @@
         var TOUR_TAB_NAMES = {
           daily: 'Tab Catatan',
           category: 'Tab Kategori',
-          monthly: 'Tab Ringkasan',
+          monthly: 'Tab Predikat',
           contact: 'Tab Kontak'
         };
 
@@ -5345,8 +5401,8 @@
             tab: 'monthly',
             selector: '#view-monthly .monthly-list-card',
             fallbackSelector: '#view-monthly',
-            title: 'Ringkasan Bulanan & Mingguan',
-            body: 'Buka tab Ringkasan untuk memantau perolehan bulanan, pekanan, hingga catatan ibadah setiap hari secara menyeluruh.',
+            title: 'Predikat Bulanan & Mingguan',
+            body: 'Buka tab Predikat untuk memantau perolehan bulanan, pekanan, hingga catatan ibadah setiap hari secara menyeluruh.',
             pad: 6,
             maxHeight: 240
           },
@@ -5695,8 +5751,9 @@
           if (appHeader) {
             appHeader.classList.toggle('is-compact-controls', !isDaily);
             appHeader.classList.toggle('is-contact-mode', isContact);
+            appHeader.classList.toggle('is-hide-banner', isMonthly || isContact);
           }
-          if (worshipBanner) worshipBanner.hidden = isContact;
+          if (worshipBanner) worshipBanner.hidden = isMonthly || isContact;
           tabDaily.setAttribute('aria-selected', isDaily ? 'true' : 'false');
           tabCategory.setAttribute('aria-selected', isCategory ? 'true' : 'false');
           tabMonthly.setAttribute('aria-selected', isMonthly ? 'true' : 'false');
