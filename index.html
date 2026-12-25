@@ -1350,10 +1350,10 @@
       }
 
       .bottom-nav-inner {
-        max-width: 640px;
+        max-width: 680px;
         margin: 0 auto;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         height: var(--nav-height);
         align-items: center;
       }
@@ -1366,12 +1366,12 @@
         gap: 3px;
         height: 100%;
         min-height: 48px;
-        padding: 4px 6px;
+        padding: 4px 2px;
         border: 0;
         background: transparent;
         color: var(--ink-muted);
         font-family: var(--font-sans);
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 500;
         white-space: nowrap;
         cursor: pointer;
@@ -1392,11 +1392,20 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 56px;
-        height: 30px;
+        width: 48px;
+        height: 28px;
         border-radius: 9999px;
         background-color: transparent;
         transition: background-color 160ms ease, transform 160ms ease;
+      }
+
+      @media (max-width: 390px) {
+        .nav-tab {
+          font-size: 10.5px;
+        }
+        .nav-icon-pill {
+          width: 42px;
+        }
       }
 
       .nav-tab[aria-selected="true"] {
@@ -1406,6 +1415,387 @@
 
       .nav-tab[aria-selected="true"] .nav-icon-pill {
         background-color: var(--gold-mid);
+      }
+
+      /* Tasbih Panel (Ka'bah Obsidian 33-Bead Manual Ring) */
+      .tasbih-shell {
+        max-width: 560px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .tasbih-card {
+        border-radius: var(--radius-card);
+        border: 1px solid var(--border-sheet);
+        background-color: var(--paper-sheet);
+        box-shadow: 0 1px 3px rgba(20, 83, 45, 0.05);
+        padding: 18px 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .tasbih-header-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .tasbih-heading {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--ink-heading);
+      }
+
+      .tasbih-today-total {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .tasbih-today-total strong {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--ink-heading);
+      }
+
+      .tasbih-preset-strip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tasbih-preset-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tasbih-preset-btn {
+        flex-shrink: 0;
+        min-height: 40px;
+        padding: 0 13px;
+        border: 1px solid var(--rule-strong);
+        border-radius: 10px;
+        background-color: var(--paper-margin);
+        color: var(--ink-subtle);
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      }
+
+      .tasbih-preset-btn:hover {
+        background-color: var(--gold-soft);
+        color: var(--ink-heading);
+      }
+
+      .tasbih-preset-btn[aria-pressed="true"] {
+        border-color: var(--ink-heading);
+        background-color: var(--ink-heading);
+        color: var(--gold-bright);
+      }
+
+      .tasbih-preset-btn:focus-visible {
+        outline: 2px solid var(--gold-accent);
+        outline-offset: 2px;
+      }
+
+      .tasbih-dhikr-box {
+        text-align: center;
+        padding: 6px 8px 2px;
+        border-top: 1px solid var(--rule-light);
+      }
+
+      .tasbih-arabic {
+        margin: 8px 0 4px;
+        font-family: "Amiri", Georgia, serif;
+        font-size: clamp(26px, 7.2vw, 34px);
+        font-weight: 700;
+        line-height: 1.55;
+        color: var(--ink-heading);
+      }
+
+      .tasbih-latin {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-body);
+      }
+
+      .tasbih-meaning {
+        margin: 3px 0 0;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+      }
+
+      .tasbih-target-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 4px;
+        border-radius: 12px;
+        background-color: var(--paper-margin);
+        border: 1px solid var(--rule-light);
+      }
+
+      .tasbih-target-btn {
+        min-height: 40px;
+        padding: 0 8px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--ink-subtle);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .tasbih-target-btn[aria-pressed="true"] {
+        background-color: var(--paper-sheet);
+        color: var(--ink-heading);
+        box-shadow: 0 1px 3px rgba(20, 83, 45, 0.12);
+      }
+
+      .tasbih-target-btn:focus-visible {
+        outline: 2px solid var(--gold-accent);
+        outline-offset: -2px;
+      }
+
+      .tasbih-stage {
+        position: relative;
+        width: min(312px, 100%);
+        aspect-ratio: 1 / 1;
+        margin: 4px auto 0;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .tasbih-svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .tasbih-bead {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: filter 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .tasbih-bead-glow {
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+
+      .tasbih-bead.is-lit .tasbih-bead-glow {
+        opacity: 0.45;
+      }
+
+      .tasbih-bead.is-current .tasbih-bead-glow {
+        opacity: 0.85;
+      }
+
+      .tasbih-bead.is-popping {
+        animation: tasbih-bead-pop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .tasbih-stage.is-celebrating .tasbih-bead {
+        animation: tasbih-ring-celebrate 680ms ease-out;
+      }
+
+      .tasbih-tap-btn {
+        position: absolute;
+        left: 50%;
+        top: 53.75%;
+        width: 55%;
+        height: 55%;
+        transform: translate(-50%, -50%);
+        border-radius: 9999px;
+        border: 1.5px solid rgba(247, 228, 168, 0.42);
+        background: radial-gradient(circle at 35% 28%, #2a2f36 0%, #14171b 55%, #090b0d 100%);
+        color: #f7e4a8;
+        box-shadow:
+          0 12px 26px rgba(9, 11, 13, 0.34),
+          inset 0 1px 0 rgba(255, 247, 214, 0.16),
+          inset 0 0 0 6px rgba(201, 150, 26, 0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 12px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+      }
+
+      .tasbih-tap-btn:hover {
+        border-color: rgba(247, 228, 168, 0.68);
+      }
+
+      .tasbih-tap-btn:active {
+        transform: translate(-50%, -50%) scale(0.95);
+      }
+
+      .tasbih-tap-btn:focus-visible {
+        outline: 3px solid var(--gold-accent);
+        outline-offset: 4px;
+      }
+
+      .tasbih-tap-round {
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(247, 228, 168, 0.8);
+        letter-spacing: 0.01em;
+      }
+
+      .tasbih-tap-count {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(40px, 11.5vw, 52px);
+        font-weight: 600;
+        line-height: 1;
+        color: #fff7d6;
+      }
+
+      .tasbih-tap-hint {
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(247, 228, 168, 0.72);
+      }
+
+      .tasbih-milestone-msg {
+        min-height: 20px;
+        margin: 0;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-heading);
+      }
+
+      .tasbih-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--rule-light);
+      }
+
+      .tasbih-action-btn {
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: var(--radius-btn);
+        border: 1px solid var(--rule-strong);
+        background-color: var(--paper-sheet);
+        color: var(--ink-body);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      }
+
+      .tasbih-action-btn:hover:not(:disabled) {
+        background-color: var(--paper-margin);
+      }
+
+      .tasbih-action-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .tasbih-action-btn:focus-visible {
+        outline: 2px solid var(--ink-heading);
+        outline-offset: 2px;
+      }
+
+      .tasbih-action-btn.is-reset:hover:not(:disabled) {
+        border-color: var(--ink-red);
+        background-color: var(--ink-red-soft);
+        color: var(--ink-red);
+      }
+
+      .tasbih-reset-confirm {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background-color: var(--ink-red-soft);
+        border: 1px solid rgba(180, 65, 50, 0.25);
+      }
+
+      .tasbih-reset-confirm-text {
+        margin: 0;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--ink-red);
+      }
+
+      .tasbih-reset-confirm-btns {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .tasbih-confirm-btn {
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: 9px;
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .tasbih-confirm-cancel {
+        border: 1px solid var(--rule-strong);
+        background-color: var(--paper-sheet);
+        color: var(--ink-body);
+      }
+
+      .tasbih-confirm-yes {
+        border: 1px solid var(--ink-red);
+        background-color: var(--ink-red);
+        color: #ffffff;
+      }
+
+      @keyframes tasbih-bead-pop {
+        0% { transform: scale(1); }
+        45% { transform: scale(1.24); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes tasbih-ring-celebrate {
+        0% { filter: brightness(1); }
+        40% { filter: brightness(1.38); }
+        100% { filter: brightness(1); }
       }
 
       /* Contact Panel */
@@ -2705,12 +3095,19 @@
         .scroll-cue-arrow-wrap,
         .scroll-cue-arrow,
         .scroll-cue-ring-fill,
-        .scroll-edge-fade {
+        .scroll-edge-fade,
+        .tasbih-bead,
+        .tasbih-bead.is-popping,
+        .tasbih-stage.is-celebrating .tasbih-bead,
+        .tasbih-tap-btn {
           animation: none;
           transition: none;
           opacity: 1;
           transform: none;
           filter: none;
+        }
+        .tasbih-tap-btn {
+          transform: translate(-50%, -50%);
         }
         .intro-overlay::before {
           transform: translate(-50%, -50%);
@@ -2862,6 +3259,107 @@
               </table>
             </div>
           </section>
+        </section>
+
+        <!-- Tab 2: Tasbih — Penghitung Dzikir 33 Butiran Hitam Ka'bah -->
+        <section id="view-tasbih" class="view-panel" role="tabpanel" aria-labelledby="tab-tasbih" hidden>
+          <div class="tasbih-shell">
+            <div class="tasbih-card">
+              <div class="tasbih-header-row">
+                <h2 class="tasbih-heading">Tasbih Dzikir</h2>
+                <p class="tasbih-today-total">Hari ini: <strong id="tasbih-total-today">0</strong></p>
+              </div>
+
+              <div id="tasbih-preset-strip" class="tasbih-preset-strip" role="group" aria-label="Pilih bacaan dzikir"></div>
+
+              <div class="tasbih-dhikr-box">
+                <p id="tasbih-arabic" class="tasbih-arabic" dir="rtl" lang="ar">سُبْحَانَ اللَّهِ</p>
+                <p id="tasbih-latin" class="tasbih-latin">Subhanallah</p>
+                <p id="tasbih-meaning" class="tasbih-meaning">Maha Suci Allah</p>
+              </div>
+
+              <div class="tasbih-target-row" role="group" aria-label="Target hitungan tasbih">
+                <button type="button" class="tasbih-target-btn" data-tasbih-target="33" aria-pressed="true">33</button>
+                <button type="button" class="tasbih-target-btn" data-tasbih-target="99" aria-pressed="false">99</button>
+                <button type="button" class="tasbih-target-btn" data-tasbih-target="free" aria-pressed="false">Bebas</button>
+              </div>
+
+              <div id="tasbih-stage" class="tasbih-stage">
+                <svg id="tasbih-svg" class="tasbih-svg" viewBox="0 0 320 320" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="bead-obsidian" cx="35%" cy="28%" r="72%">
+                      <stop offset="0%" stop-color="#4d525b" />
+                      <stop offset="32%" stop-color="#22252b" />
+                      <stop offset="72%" stop-color="#0d0f12" />
+                      <stop offset="100%" stop-color="#050608" />
+                    </radialGradient>
+                    <radialGradient id="bead-gold-lit" cx="35%" cy="28%" r="72%">
+                      <stop offset="0%" stop-color="#fff8dc" />
+                      <stop offset="38%" stop-color="#f0c754" />
+                      <stop offset="80%" stop-color="#b88414" />
+                      <stop offset="100%" stop-color="#7c5607" />
+                    </radialGradient>
+                    <linearGradient id="imam-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#9e7110" />
+                      <stop offset="45%" stop-color="#f7e4a8" />
+                      <stop offset="100%" stop-color="#9e7110" />
+                    </linearGradient>
+                    <linearGradient id="imam-obsidian" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#0c0e11" />
+                      <stop offset="42%" stop-color="#3a3f48" />
+                      <stop offset="100%" stop-color="#090a0c" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="160" cy="172" r="114" fill="none" stroke="rgba(201, 150, 26, 0.45)" stroke-width="2" />
+                  <g id="tasbih-imam-group">
+                    <path d="M156 14 L164 14 M157 14 C153 20, 151 24, 150 28 M160 14 L160 28 M163 14 C167 20, 169 24, 170 28" stroke="#c9961a" stroke-width="1.4" stroke-linecap="round" fill="none" />
+                    <circle cx="160" cy="13" r="3.5" fill="url(#imam-gold)" />
+                    <rect x="152.5" y="27" width="15" height="6" rx="2.5" fill="url(#imam-gold)" />
+                    <rect x="150.5" y="33" width="19" height="24" rx="9" fill="url(#imam-obsidian)" stroke="#c9961a" stroke-width="0.9" />
+                    <line x1="152" y1="45" x2="168" y2="45" stroke="url(#imam-gold)" stroke-width="1.6" />
+                    <circle cx="160" cy="59" r="3" fill="url(#imam-gold)" />
+                  </g>
+                  <g id="tasbih-beads-group"></g>
+                </svg>
+                <button
+                  id="tasbih-tap-btn"
+                  type="button"
+                  class="tasbih-tap-btn"
+                  aria-label="Tambah hitungan tasbih"
+                >
+                  <span id="tasbih-tap-round" class="tasbih-tap-round">Target 33</span>
+                  <span id="tasbih-count" class="tasbih-tap-count">0</span>
+                  <span id="tasbih-tap-hint" class="tasbih-tap-hint">Ketuk untuk berdzikir</span>
+                </button>
+              </div>
+
+              <p id="tasbih-milestone-msg" class="tasbih-milestone-msg" aria-live="polite"></p>
+
+              <div class="tasbih-actions">
+                <button id="tasbih-undo-btn" type="button" class="tasbih-action-btn" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                  </svg>
+                  <span>Kurangi (-1)</span>
+                </button>
+                <button id="tasbih-reset-btn" type="button" class="tasbih-action-btn is-reset" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                  <span>Atur Ulang</span>
+                </button>
+              </div>
+
+              <div id="tasbih-reset-confirm" class="tasbih-reset-confirm" hidden>
+                <p class="tasbih-reset-confirm-text">Atur ulang hitungan dzikir ini ke 0?</p>
+                <div class="tasbih-reset-confirm-btns">
+                  <button id="tasbih-reset-cancel" type="button" class="tasbih-confirm-btn tasbih-confirm-cancel">Batal</button>
+                  <button id="tasbih-reset-yes" type="button" class="tasbih-confirm-btn tasbih-confirm-yes">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- Tab 2: Kategori — Tabel Predikat & Kriteria -->
@@ -3036,6 +3534,15 @@
             </svg>
           </span>
           <span>Catatan</span>
+        </button>
+        <button id="tab-tasbih" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="view-tasbih">
+          <span class="nav-icon-pill" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="7.5" stroke-dasharray="0.1 4.15" stroke-width="3"></circle>
+              <path d="M12 2.5v2.2"></path>
+            </svg>
+          </span>
+          <span>Tasbih</span>
         </button>
         <button id="tab-category" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="view-category">
           <span class="nav-icon-pill" aria-hidden="true">
@@ -4526,10 +5033,12 @@
         }
 
         var viewDaily = document.getElementById('view-daily');
+        var viewTasbih = document.getElementById('view-tasbih');
         var viewCategory = document.getElementById('view-category');
         var viewMonthly = document.getElementById('view-monthly');
         var viewContact = document.getElementById('view-contact');
         var tabDaily = document.getElementById('tab-daily');
+        var tabTasbih = document.getElementById('tab-tasbih');
         var tabCategory = document.getElementById('tab-category');
         var tabMonthly = document.getElementById('tab-monthly');
         var tabContact = document.getElementById('tab-contact');
@@ -5512,6 +6021,7 @@
 
         var TOUR_TAB_NAMES = {
           daily: 'Tab Catatan',
+          tasbih: 'Tab Tasbih',
           category: 'Tab Kategori',
           monthly: 'Tab Predikat',
           contact: 'Tab Kontak'
@@ -5563,6 +6073,15 @@
             body: 'Ketuk kotak pada kolom Kemarin, Hari ini, atau Esok untuk memilih status sambil membaca keutamaan dan dalil ibadahnya.',
             pad: 4,
             maxHeight: 220
+          },
+          {
+            tab: 'tasbih',
+            selector: '#tasbih-stage',
+            fallbackSelector: '#view-tasbih .tasbih-card',
+            title: 'Tasbih 33 Butiran Hitam Ka’bah',
+            body: 'Pilih bacaan dzikir dan target 33, 99, atau bebas. Setiap ketukan tombol tengah menyalakan satu butiran dengan getar halus dan tersimpan otomatis.',
+            pad: 6,
+            maxHeight: 330
           },
           {
             tab: 'category',
@@ -5917,10 +6436,12 @@
         function switchTab(tab) {
           state.activeTab = tab;
           var isDaily = tab === 'daily';
+          var isTasbih = tab === 'tasbih';
           var isCategory = tab === 'category';
           var isMonthly = tab === 'monthly';
           var isContact = tab === 'contact';
           viewDaily.hidden = !isDaily;
+          if (viewTasbih) viewTasbih.hidden = !isTasbih;
           viewCategory.hidden = !isCategory;
           viewMonthly.hidden = !isMonthly;
           if (viewContact) viewContact.hidden = !isContact;
@@ -5931,6 +6452,7 @@
           }
           if (worshipBanner) worshipBanner.hidden = !isDaily;
           tabDaily.setAttribute('aria-selected', isDaily ? 'true' : 'false');
+          if (tabTasbih) tabTasbih.setAttribute('aria-selected', isTasbih ? 'true' : 'false');
           tabCategory.setAttribute('aria-selected', isCategory ? 'true' : 'false');
           tabMonthly.setAttribute('aria-selected', isMonthly ? 'true' : 'false');
           if (tabContact) tabContact.setAttribute('aria-selected', isContact ? 'true' : 'false');
@@ -5938,17 +6460,433 @@
           if (isDaily) {
             updateDailyProgressCard(days);
             syncStickyHeaderOffset();
+          } else if (isTasbih) {
+            syncTasbihDateAndRender();
           } else if (isMonthly) {
             renderMonthlySummary(days);
           }
         }
 
         tabDaily.addEventListener('click', function () { switchTab('daily'); });
+        if (tabTasbih) {
+          tabTasbih.addEventListener('click', function () { switchTab('tasbih'); });
+        }
         tabCategory.addEventListener('click', function () { switchTab('category'); });
         tabMonthly.addEventListener('click', function () { switchTab('monthly'); });
         if (tabContact) {
           tabContact.addEventListener('click', function () { switchTab('contact'); });
         }
+
+        // --- Tasbih 33-Bead Ka'bah Obsidian Controller ---
+        var TASBIH_STORAGE_KEY = 'catatan-kegiatan-harian-tasbih-v1';
+        var TASBIH_BEAD_COUNT = 33;
+        var TASBIH_PRESETS = [
+          {
+            id: 'subhanallah',
+            shortLabel: 'Subhanallah',
+            arabic: 'سُبْحَانَ اللَّهِ',
+            latin: 'Subhanallah',
+            meaning: 'Maha Suci Allah',
+            defaultTarget: '33'
+          },
+          {
+            id: 'alhamdulillah',
+            shortLabel: 'Alhamdulillah',
+            arabic: 'الْحَمْدُ لِلَّهِ',
+            latin: 'Alhamdulillah',
+            meaning: 'Segala puji bagi Allah',
+            defaultTarget: '33'
+          },
+          {
+            id: 'allahuakbar',
+            shortLabel: 'Allahu Akbar',
+            arabic: 'اللَّهُ أَكْبَرُ',
+            latin: 'Allahu Akbar',
+            meaning: 'Allah Maha Besar',
+            defaultTarget: '33'
+          },
+          {
+            id: 'istighfar',
+            shortLabel: 'Istighfar',
+            arabic: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ',
+            latin: "Astaghfirullahal 'Azhim",
+            meaning: 'Aku memohon ampun kepada Allah Yang Maha Agung',
+            defaultTarget: '33'
+          },
+          {
+            id: 'tahlil',
+            shortLabel: 'Tahlil',
+            arabic: 'لَا إِلَٰهَ إِلَّا اللَّهُ',
+            latin: 'La ilaha illallah',
+            meaning: 'Tiada tuhan yang berhak disembah selain Allah',
+            defaultTarget: '99'
+          },
+          {
+            id: 'shalawat',
+            shortLabel: 'Shalawat',
+            arabic: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ',
+            latin: "Allahumma shalli 'ala Muhammad",
+            meaning: 'Ya Allah, limpahkan shalawat atas Nabi Muhammad',
+            defaultTarget: '99'
+          }
+        ];
+
+        var tasbihPresetStrip = document.getElementById('tasbih-preset-strip');
+        var tasbihArabic = document.getElementById('tasbih-arabic');
+        var tasbihLatin = document.getElementById('tasbih-latin');
+        var tasbihMeaning = document.getElementById('tasbih-meaning');
+        var tasbihTotalToday = document.getElementById('tasbih-total-today');
+        var tasbihStage = document.getElementById('tasbih-stage');
+        var tasbihBeadsGroup = document.getElementById('tasbih-beads-group');
+        var tasbihTapBtn = document.getElementById('tasbih-tap-btn');
+        var tasbihTapRound = document.getElementById('tasbih-tap-round');
+        var tasbihCountEl = document.getElementById('tasbih-count');
+        var tasbihTapHint = document.getElementById('tasbih-tap-hint');
+        var tasbihMilestoneMsg = document.getElementById('tasbih-milestone-msg');
+        var tasbihUndoBtn = document.getElementById('tasbih-undo-btn');
+        var tasbihResetBtn = document.getElementById('tasbih-reset-btn');
+        var tasbihResetConfirm = document.getElementById('tasbih-reset-confirm');
+        var tasbihResetCancel = document.getElementById('tasbih-reset-cancel');
+        var tasbihResetYes = document.getElementById('tasbih-reset-yes');
+        var tasbihTargetBtns = document.querySelectorAll('.tasbih-target-btn');
+
+        var tasbihBeadNodes = [];
+        var tasbihPresetBtns = {};
+        var tasbihCelebrateTimer = null;
+
+        function getTasbihPresetById(id) {
+          for (var i = 0; i < TASBIH_PRESETS.length; i++) {
+            if (TASBIH_PRESETS[i].id === id) return TASBIH_PRESETS[i];
+          }
+          return TASBIH_PRESETS[0];
+        }
+
+        function loadTasbihState() {
+          var todayKey = getLocalTodayIso(maghribTime);
+          var fallback = {
+            selectedPresetId: TASBIH_PRESETS[0].id,
+            targetMode: '33',
+            countsByPreset: {},
+            totalToday: 0,
+            totalDateIso: todayKey
+          };
+          try {
+            var raw = localStorage.getItem(TASBIH_STORAGE_KEY);
+            if (!raw) return fallback;
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') return fallback;
+            var target = parsed.targetMode;
+            if (target !== '33' && target !== '99' && target !== 'free') target = '33';
+            var counts = parsed.countsByPreset && typeof parsed.countsByPreset === 'object' ? parsed.countsByPreset : {};
+            var cleanCounts = {};
+            for (var i = 0; i < TASBIH_PRESETS.length; i++) {
+              var pid = TASBIH_PRESETS[i].id;
+              var val = Number(counts[pid] || 0);
+              cleanCounts[pid] = isFinite(val) && val > 0 ? Math.floor(val) : 0;
+            }
+            var totalDateIso = String(parsed.totalDateIso || todayKey);
+            var totalToday = totalDateIso === todayKey ? Math.max(0, Math.floor(Number(parsed.totalToday || 0))) : 0;
+            return {
+              selectedPresetId: getTasbihPresetById(parsed.selectedPresetId).id,
+              targetMode: target,
+              countsByPreset: cleanCounts,
+              totalToday: totalToday,
+              totalDateIso: todayKey
+            };
+          } catch (_err) {
+            return fallback;
+          }
+        }
+
+        var tasbihState = loadTasbihState();
+
+        function saveTasbihState() {
+          try {
+            localStorage.setItem(TASBIH_STORAGE_KEY, JSON.stringify(tasbihState));
+          } catch (_err) {}
+        }
+
+        function triggerTasbihHaptic(isMilestone) {
+          try {
+            if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+              navigator.vibrate(isMilestone ? [20, 50, 28] : 14);
+            }
+          } catch (_err) {}
+        }
+
+        function buildTasbihBeads() {
+          if (!tasbihBeadsGroup) return;
+          tasbihBeadsGroup.textContent = '';
+          tasbihBeadNodes = [];
+          var ns = 'http://www.w3.org/2000/svg';
+          var cx0 = 160;
+          var cy0 = 172;
+          var radius = 114;
+          var totalSlots = TASBIH_BEAD_COUNT + 1;
+
+          for (var i = 1; i <= TASBIH_BEAD_COUNT; i++) {
+            var angleDeg = -90 + i * (360 / totalSlots);
+            var rad = (angleDeg * Math.PI) / 180;
+            var x = cx0 + radius * Math.cos(rad);
+            var y = cy0 + radius * Math.sin(rad);
+
+            var g = document.createElementNS(ns, 'g');
+            g.setAttribute('class', 'tasbih-bead');
+            g.setAttribute('data-bead-index', String(i));
+            g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+
+            var innerWrap = document.createElementNS(ns, 'g');
+            innerWrap.setAttribute('class', 'tasbih-bead-inner');
+
+            var glow = document.createElementNS(ns, 'circle');
+            glow.setAttribute('class', 'tasbih-bead-glow');
+            glow.setAttribute('r', '11.2');
+            glow.setAttribute('fill', '#f0c754');
+
+            var core = document.createElementNS(ns, 'circle');
+            core.setAttribute('class', 'tasbih-bead-core');
+            core.setAttribute('r', '8.25');
+            core.setAttribute('fill', 'url(#bead-obsidian)');
+            core.setAttribute('stroke', 'rgba(201, 150, 26, 0.28)');
+            core.setAttribute('stroke-width', '0.9');
+
+            var shine = document.createElementNS(ns, 'circle');
+            shine.setAttribute('cx', '-2.4');
+            shine.setAttribute('cy', '-2.6');
+            shine.setAttribute('r', '1.9');
+            shine.setAttribute('fill', 'rgba(255, 255, 255, 0.26)');
+
+            innerWrap.appendChild(glow);
+            innerWrap.appendChild(core);
+            innerWrap.appendChild(shine);
+
+            if (i === 11 || i === 22) {
+              var marker = document.createElementNS(ns, 'circle');
+              marker.setAttribute('r', '9.6');
+              marker.setAttribute('fill', 'none');
+              marker.setAttribute('stroke', '#c9961a');
+              marker.setAttribute('stroke-width', '1.1');
+              marker.setAttribute('stroke-dasharray', '2.5 2.2');
+              marker.setAttribute('opacity', '0.85');
+              innerWrap.appendChild(marker);
+            }
+
+            g.appendChild(innerWrap);
+            tasbihBeadsGroup.appendChild(g);
+            tasbihBeadNodes.push({ group: g, core: core });
+          }
+        }
+
+        function buildTasbihPresets() {
+          if (!tasbihPresetStrip) return;
+          tasbihPresetStrip.textContent = '';
+          tasbihPresetBtns = {};
+          for (var i = 0; i < TASBIH_PRESETS.length; i++) {
+            (function (preset) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'tasbih-preset-btn';
+              btn.setAttribute('aria-pressed', preset.id === tasbihState.selectedPresetId ? 'true' : 'false');
+              btn.textContent = preset.shortLabel;
+              btn.addEventListener('click', function () {
+                tasbihState.selectedPresetId = preset.id;
+                if (tasbihResetConfirm) tasbihResetConfirm.hidden = true;
+                if (tasbihMilestoneMsg) tasbihMilestoneMsg.textContent = '';
+                saveTasbihState();
+                renderTasbihUI(false, false);
+              });
+              tasbihPresetStrip.appendChild(btn);
+              tasbihPresetBtns[preset.id] = btn;
+            })(TASBIH_PRESETS[i]);
+          }
+        }
+
+        function syncTasbihDateAndRender() {
+          var todayKey = getLocalTodayIso(maghribTime);
+          if (tasbihState.totalDateIso !== todayKey) {
+            tasbihState.totalDateIso = todayKey;
+            tasbihState.totalToday = 0;
+            saveTasbihState();
+          }
+          renderTasbihUI(false, false);
+        }
+
+        function renderTasbihUI(animateLatestBead, celebrateRound) {
+          var preset = getTasbihPresetById(tasbihState.selectedPresetId);
+          var count = Number(tasbihState.countsByPreset[preset.id] || 0);
+          var mode = tasbihState.targetMode;
+
+          if (tasbihArabic) tasbihArabic.textContent = preset.arabic;
+          if (tasbihLatin) tasbihLatin.textContent = preset.latin;
+          if (tasbihMeaning) tasbihMeaning.textContent = preset.meaning;
+          if (tasbihTotalToday) tasbihTotalToday.textContent = String(tasbihState.totalToday);
+          if (tasbihCountEl) tasbihCountEl.textContent = String(count);
+
+          for (var pid in tasbihPresetBtns) {
+            if (Object.prototype.hasOwnProperty.call(tasbihPresetBtns, pid)) {
+              tasbihPresetBtns[pid].setAttribute('aria-pressed', pid === preset.id ? 'true' : 'false');
+            }
+          }
+
+          for (var ti = 0; ti < tasbihTargetBtns.length; ti++) {
+            var tBtn = tasbihTargetBtns[ti];
+            tBtn.setAttribute('aria-pressed', tBtn.getAttribute('data-tasbih-target') === mode ? 'true' : 'false');
+          }
+
+          var litCount = count === 0 ? 0 : (count % TASBIH_BEAD_COUNT === 0 ? TASBIH_BEAD_COUNT : count % TASBIH_BEAD_COUNT);
+          var roundNum = count === 0 ? 1 : Math.floor((count - 1) / TASBIH_BEAD_COUNT) + 1;
+
+          for (var bi = 0; bi < tasbihBeadNodes.length; bi++) {
+            var node = tasbihBeadNodes[bi];
+            var beadIndex = bi + 1;
+            var isLit = beadIndex <= litCount;
+            var isCurrent = litCount > 0 && beadIndex === litCount;
+            node.group.classList.toggle('is-lit', isLit);
+            node.group.classList.toggle('is-current', isCurrent);
+            node.core.setAttribute('fill', isLit ? 'url(#bead-gold-lit)' : 'url(#bead-obsidian)');
+            node.core.setAttribute('stroke', isLit ? 'rgba(255, 247, 214, 0.72)' : 'rgba(201, 150, 26, 0.28)');
+
+            if (animateLatestBead && isCurrent) {
+              node.group.classList.remove('is-popping');
+              if (typeof window.requestAnimationFrame === 'function') {
+                (function (grp) {
+                  window.requestAnimationFrame(function () {
+                    grp.classList.add('is-popping');
+                  });
+                })(node.group);
+              }
+            } else if (!animateLatestBead) {
+              node.group.classList.remove('is-popping');
+            }
+          }
+
+          if (tasbihTapRound) {
+            if (mode === '33') {
+              tasbihTapRound.textContent = count > 0 && count % 33 === 0 ? '33 / 33 selesai' : 'Target 33 · Putaran ' + roundNum;
+            } else if (mode === '99') {
+              tasbihTapRound.textContent = count >= 99 ? 'Target 99 tercapai' : 'Putaran ' + roundNum + ' / 3 · Target 99';
+            } else {
+              tasbihTapRound.textContent = count === 0 ? 'Mode Bebas' : 'Putaran ' + roundNum + ' · Bebas';
+            }
+          }
+
+          if (tasbihTapHint) {
+            if ((mode === '33' && count === 33) || (mode === '99' && count === 99)) {
+              tasbihTapHint.textContent = 'Target tercapai';
+            } else {
+              tasbihTapHint.textContent = 'Ketuk untuk berdzikir';
+            }
+          }
+
+          if (tasbihUndoBtn) tasbihUndoBtn.disabled = count === 0;
+          if (tasbihResetBtn) tasbihResetBtn.disabled = count === 0;
+
+          if (celebrateRound && tasbihStage) {
+            if (tasbihCelebrateTimer) window.clearTimeout(tasbihCelebrateTimer);
+            tasbihStage.classList.remove('is-celebrating');
+            if (typeof window.requestAnimationFrame === 'function') {
+              window.requestAnimationFrame(function () {
+                tasbihStage.classList.add('is-celebrating');
+                tasbihCelebrateTimer = window.setTimeout(function () {
+                  tasbihStage.classList.remove('is-celebrating');
+                  tasbihCelebrateTimer = null;
+                }, 720);
+              });
+            }
+          }
+        }
+
+        function handleTasbihIncrement() {
+          var todayKey = getLocalTodayIso(maghribTime);
+          if (tasbihState.totalDateIso !== todayKey) {
+            tasbihState.totalDateIso = todayKey;
+            tasbihState.totalToday = 0;
+          }
+          var pid = tasbihState.selectedPresetId;
+          var nextCount = Number(tasbihState.countsByPreset[pid] || 0) + 1;
+          tasbihState.countsByPreset[pid] = nextCount;
+          tasbihState.totalToday += 1;
+          if (tasbihResetConfirm) tasbihResetConfirm.hidden = true;
+
+          var isFullRound = nextCount % TASBIH_BEAD_COUNT === 0;
+          var isTargetHit =
+            (tasbihState.targetMode === '33' && nextCount === 33) ||
+            (tasbihState.targetMode === '99' && nextCount === 99);
+
+          if (tasbihMilestoneMsg) {
+            if (isTargetHit) {
+              tasbihMilestoneMsg.textContent = 'MasyaAllah, target ' + nextCount + ' tercapai.';
+            } else if (isFullRound) {
+              tasbihMilestoneMsg.textContent = 'Alhamdulillah, ' + nextCount + ' dzikir selesai.';
+            } else {
+              tasbihMilestoneMsg.textContent = '';
+            }
+          }
+
+          triggerTasbihHaptic(isFullRound || isTargetHit);
+          saveTasbihState();
+          renderTasbihUI(true, isFullRound || isTargetHit);
+        }
+
+        if (tasbihTapBtn) {
+          tasbihTapBtn.addEventListener('click', handleTasbihIncrement);
+        }
+
+        for (var tbi = 0; tbi < tasbihTargetBtns.length; tbi++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              var nextMode = btn.getAttribute('data-tasbih-target');
+              if (nextMode === '33' || nextMode === '99' || nextMode === 'free') {
+                tasbihState.targetMode = nextMode;
+                if (tasbihMilestoneMsg) tasbihMilestoneMsg.textContent = '';
+                saveTasbihState();
+                renderTasbihUI(false, false);
+              }
+            });
+          })(tasbihTargetBtns[tbi]);
+        }
+
+        if (tasbihUndoBtn) {
+          tasbihUndoBtn.addEventListener('click', function () {
+            var pid = tasbihState.selectedPresetId;
+            var cur = Number(tasbihState.countsByPreset[pid] || 0);
+            if (cur <= 0) return;
+            tasbihState.countsByPreset[pid] = cur - 1;
+            if (tasbihState.totalToday > 0) tasbihState.totalToday -= 1;
+            if (tasbihMilestoneMsg) tasbihMilestoneMsg.textContent = '';
+            if (tasbihResetConfirm) tasbihResetConfirm.hidden = true;
+            saveTasbihState();
+            renderTasbihUI(false, false);
+          });
+        }
+
+        if (tasbihResetBtn) {
+          tasbihResetBtn.addEventListener('click', function () {
+            if (!tasbihResetConfirm) return;
+            tasbihResetConfirm.hidden = !tasbihResetConfirm.hidden;
+          });
+        }
+
+        if (tasbihResetCancel) {
+          tasbihResetCancel.addEventListener('click', function () {
+            if (tasbihResetConfirm) tasbihResetConfirm.hidden = true;
+          });
+        }
+
+        if (tasbihResetYes) {
+          tasbihResetYes.addEventListener('click', function () {
+            var pid = tasbihState.selectedPresetId;
+            tasbihState.countsByPreset[pid] = 0;
+            if (tasbihResetConfirm) tasbihResetConfirm.hidden = true;
+            if (tasbihMilestoneMsg) tasbihMilestoneMsg.textContent = '';
+            saveTasbihState();
+            renderTasbihUI(false, false);
+          });
+        }
+
+        buildTasbihBeads();
+        buildTasbihPresets();
+        renderTasbihUI(false, false);
 
         var CONTACT_WA_NUMBER = '087892075571';
 
@@ -6614,7 +7552,7 @@
           }
           var observedIds = [
             'tour-layer', 'hadith-modal', 'add-modal', 'delete-modal', 'exit-modal', 'guide-modal',
-            'view-daily', 'view-category', 'view-monthly', 'view-contact'
+            'view-daily', 'view-tasbih', 'view-category', 'view-monthly', 'view-contact'
           ];
           for (var oi = 0; oi < observedIds.length; oi++) {
             var oEl = document.getElementById(observedIds[oi]);
