@@ -7338,26 +7338,37 @@
             rowTh.appendChild(wrap);
             tr.appendChild(rowTh);
 
-            var isAyyamulBidh = activity.id === 22;
-            var AYYAMUL_FULL_NOTE = 'Hanya aktif tanggal 13, 14, dan 15 Hijriah';
+            var PERIODIC_INACTIVE_LABELS = {
+              21: {
+                full: 'Hanya aktif hari Senin & Kamis',
+                medium: 'Aktif Senin & Kamis',
+                single: 'Sen & Kam'
+              },
+              22: {
+                full: 'Hanya aktif tanggal 13, 14, dan 15 Hijriah',
+                medium: 'Aktif tgl 13, 14 & 15 Hijriah',
+                single: '13–15 H'
+              }
+            };
+            var inactiveCfg = PERIODIC_INACTIVE_LABELS[activity.id] || null;
             var c = 0;
             while (c < visibleDays.length) {
-              if (isAyyamulBidh && !isBerkalaScheduled(22, visibleDays[c])) {
+              if (inactiveCfg && !isBerkalaScheduled(activity.id, visibleDays[c])) {
                 var runStart = c;
-                while (c < visibleDays.length && !isBerkalaScheduled(22, visibleDays[c])) {
+                while (c < visibleDays.length && !isBerkalaScheduled(activity.id, visibleDays[c])) {
                   c++;
                 }
                 var runLen = c - runStart;
                 var inactiveTd = document.createElement('td');
                 inactiveTd.className = 'cell-td is-inactive-span' + (runLen === 1 ? ' is-single' : '');
                 if (runLen > 1) inactiveTd.colSpan = runLen;
-                inactiveTd.setAttribute('aria-label', activity.name + ': ' + AYYAMUL_FULL_NOTE);
-                inactiveTd.setAttribute('title', AYYAMUL_FULL_NOTE);
+                inactiveTd.setAttribute('aria-label', activity.name + ': ' + inactiveCfg.full);
+                inactiveTd.setAttribute('title', inactiveCfg.full);
                 var inactiveText = document.createElement('span');
                 inactiveText.className = 'cell-inactive-text';
                 inactiveText.textContent = runLen === 3
-                  ? AYYAMUL_FULL_NOTE
-                  : (runLen === 2 ? 'Aktif tgl 13, 14 & 15 Hijriah' : '13–15 H');
+                  ? inactiveCfg.full
+                  : (runLen === 2 ? inactiveCfg.medium : inactiveCfg.single);
                 inactiveTd.appendChild(inactiveText);
                 tr.appendChild(inactiveTd);
                 continue;
