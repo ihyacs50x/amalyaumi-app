@@ -7342,7 +7342,7 @@
               21: {
                 full: 'Hanya aktif hari Senin & Kamis',
                 medium: 'Aktif Senin & Kamis',
-                single: 'Sen & Kam'
+                single: function (day) { return day.dayFull; }
               },
               22: {
                 full: 'Hanya aktif tanggal 13, 14, dan 15 Hijriah',
@@ -7368,7 +7368,11 @@
                 inactiveText.className = 'cell-inactive-text';
                 inactiveText.textContent = runLen === 3
                   ? inactiveCfg.full
-                  : (runLen === 2 ? inactiveCfg.medium : inactiveCfg.single);
+                  : (runLen === 2
+                    ? inactiveCfg.medium
+                    : (typeof inactiveCfg.single === 'function'
+                      ? inactiveCfg.single(visibleDays[runStart])
+                      : inactiveCfg.single));
                 inactiveTd.appendChild(inactiveText);
                 tr.appendChild(inactiveTd);
                 continue;
