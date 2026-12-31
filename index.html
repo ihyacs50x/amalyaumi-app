@@ -857,9 +857,10 @@
 
       .d-short {
         height: 100%;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 600;
         color: var(--ink-heading);
+        white-space: nowrap;
       }
 
       .d-short.is-today {
@@ -2515,6 +2516,10 @@
         .day-rel {
           font-size: 10px;
           letter-spacing: 0.01em;
+        }
+
+        .d-short {
+          font-size: 11px;
         }
 
         tbody th.sticky-col {
@@ -7278,7 +7283,7 @@
 
             var dsSpan = document.createElement('span');
             dsSpan.className = 'd-short' + (isToday ? ' is-today' : '');
-            dsSpan.textContent = day.dayShort;
+            dsSpan.textContent = day.dayFull;
 
             var hSpan = document.createElement('span');
             hSpan.className = 'h-num' + (isToday ? ' is-today' : '');
