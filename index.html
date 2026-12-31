@@ -996,6 +996,31 @@
         background-color: var(--ink-hover-col);
       }
 
+      tbody td.cell-td.is-inactive-span {
+        background-color: var(--paper-margin);
+        padding: 4px 8px;
+        height: 44px;
+        color: var(--ink-muted);
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.25;
+        text-align: center;
+        vertical-align: middle;
+        white-space: normal;
+        cursor: default;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      tbody td.cell-td.is-inactive-span.is-single {
+        padding: 4px 3px;
+        font-size: 10px;
+      }
+
+      .cell-inactive-text {
+        display: block;
+      }
+
       .cell-btn {
         display: flex;
         align-items: center;
@@ -2511,6 +2536,11 @@
         .cell-btn {
           height: 36px;
           min-width: 0;
+        }
+
+        tbody td.cell-td.is-inactive-span {
+          height: 36px;
+          padding: 4px 10px;
         }
 
         .modal-backdrop {
@@ -7308,7 +7338,30 @@
             rowTh.appendChild(wrap);
             tr.appendChild(rowTh);
 
-            for (var c = 0; c < visibleDays.length; c++) {
+            var isAyyamulBidh = activity.id === 22;
+            var AYYAMUL_FULL_NOTE = 'Hanya aktif tanggal 13, 14, dan 15 Hijriah';
+            var c = 0;
+            while (c < visibleDays.length) {
+              if (isAyyamulBidh && !isBerkalaScheduled(22, visibleDays[c])) {
+                var runStart = c;
+                while (c < visibleDays.length && !isBerkalaScheduled(22, visibleDays[c])) {
+                  c++;
+                }
+                var runLen = c - runStart;
+                var inactiveTd = document.createElement('td');
+                inactiveTd.className = 'cell-td is-inactive-span' + (runLen === 1 ? ' is-single' : '');
+                if (runLen > 1) inactiveTd.colSpan = runLen;
+                inactiveTd.setAttribute('aria-label', activity.name + ': ' + AYYAMUL_FULL_NOTE);
+                inactiveTd.setAttribute('title', AYYAMUL_FULL_NOTE);
+                var inactiveText = document.createElement('span');
+                inactiveText.className = 'cell-inactive-text';
+                inactiveText.textContent = runLen === 3
+                  ? AYYAMUL_FULL_NOTE
+                  : (runLen === 2 ? 'Aktif tgl 13, 14 & 15 Hijriah' : '13–15 H');
+                inactiveTd.appendChild(inactiveText);
+                tr.appendChild(inactiveTd);
+                continue;
+              }
               (function (act, dy) {
                 var key = act.id + ':' + dy.key;
                 var status = state.entries[key] || 'empty';
@@ -7363,6 +7416,7 @@
                 tr.appendChild(td);
                 colElements[dy.key].push(td);
               })(activity, visibleDays[c]);
+              c++;
             }
 
             tbody.appendChild(tr);
